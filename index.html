@@ -44,6 +44,8 @@ tr.hl td{background:#e7f6ec}
 .lb.opt{background:#1f2a3a}
 .car.first{border:3px solid #555}.car.top{border:5px solid #003a8c}
 .cnt{font-size:18px;font-weight:700;margin:0 0 10px}
+.none{font-size:19px;border:3px dashed #000;border-radius:12px;padding:14px;margin:0 0 12px}
+.wr{font-size:19px;margin-top:6px}.wr b{color:#00632e}
 .cn{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .rk{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border-radius:50%;background:#003a8c;color:#fff;font-size:22px;font-weight:800}
 .cn a{font-size:24px;font-weight:800;color:#003a8c;text-decoration:underline}
@@ -69,7 +71,7 @@ details li{margin-bottom:10px;font-size:19px}
 </style></head>
 <body><main>
 <h1>중고차 비교<br>하이브리드·전기차</h1>
-<p class="sub">KB차차차 매물, 2026년 12월 11일 확인<br>검정·흰색 차만(사진으로 확인), 2018년식부터<br>하이브리드 2,500만 원 이하, 전기차는 E-GMP 3,000만 원 이하<br>렌터카였던 차와 큰 사고 차는 뺌</p>
+<p class="sub">KB차차차 매물, 2026년 12월 11일 확인<br>검정·흰색 차만(사진으로 확인), 2018년식부터<br>하이브리드 2,500만 원 이하, 전기차는 E-GMP 3,000만 원 이하<br>렌터카였던 차와 큰 사고 차(내 차 수리비 400만 원 넘음)는 뺌</p>
 
 <div class="box">
 <p>비교 기준: <b>1,800만 원짜리 2.7 가솔린 차</b></p>
@@ -84,7 +86,7 @@ details li{margin-bottom:10px;font-size:19px}
 <tr><td>2.7 가솔린</td><td class="n">317만</td><td class="n">기준</td></tr>
 <tr><td>큰 하이브리드<br><small>그랜저·K7·K8</small></td><td class="n">167만</td><td class="n">150만</td></tr>
 <tr><td>중형 하이브리드<br><small>쏘나타·K5</small></td><td class="n">145만</td><td class="n">172만</td></tr>
-<tr><td>작은 하이브리드<br><small>니로·코나·아반떼</small></td><td class="n">111만</td><td class="n">206만</td></tr>
+<tr><td>작은 하이브리드<br><small>니로·코나·아반떼·아이오닉</small></td><td class="n">111만</td><td class="n">206만</td></tr>
 <tr class="hl"><td>전기차</td><td class="n">69만</td><td class="n">248만</td></tr>
 </tbody></table>
 <p class="note">1년 8,000km, 휘발유 1,854원 기준. 보험료와 나중에 팔 때 값은 넣지 않았습니다.</p>
@@ -115,12 +117,12 @@ details li{margin-bottom:10px;font-size:19px}
 <tr><td><span class="tag ok">연두</span></td><td>작은 사고 (150만 원 이하)<br><b>괜찮음</b></td></tr>
 <tr><td><span class="tag mid">노랑</span></td><td>중간 사고 (400만 원 이하)<br><b>정비소에서 확인</b></td></tr>
 </tbody></table>
-<p class="note">400만 원 넘는 큰 사고 차는 목록에서 뺐습니다.</p>
+<p class="note">색깔은 <b>이 차를 고친 돈(내 차 피해)</b>으로 나눴고, 400만 원 넘게 고친 차는 목록에서 뺐습니다. 이 차가 <b>상대 차에 준 피해</b>는 따로 "주의"에 적었습니다. 상대 차 피해가 크면 이 차도 세게 부딪혔을 수 있으니 뼈대 수리를 확인합니다.</p>
 
 <h2>차 고르기</h2>
 <p>가성비(5년 동안 덜 드는 돈)가 높은 순서에, 사고·주행거리·연식·주인 수·저당을 함께 따졌습니다. 같은 조건이면 흰색을 앞에 놓았습니다. 차 이름을 누르면 매물 화면이 열립니다.</p>
 <p>분류마다 최대 30대입니다. "주의"에 적힌 말의 뜻은 아래 <b>주의 표시가 뜻하는 것</b>에 있습니다.</p>
-<div class="tabs"><button data-t="small" class="on">작은 하이브리드<small>니로·코나·아반떼</small></button><button data-t="mid">중형 하이브리드<small>쏘나타·K5</small></button><button data-t="big">큰 하이브리드<small>그랜저·K7·K8</small></button><button data-t="ev">전기차<small>E-GMP만</small></button></div>
+<div class="tabs"><button data-t="small" class="on">작은 하이브리드<small>니로·코나·아반떼·아이오닉</small></button><button data-t="mid">중형 하이브리드<small>쏘나타·K5</small></button><button data-t="big">큰 하이브리드<small>그랜저·K7·K8</small></button><button data-t="ev">전기차<small>E-GMP만</small></button></div>
 <div class="ctl">
 <label for="srt">줄 세우기</label>
 <select id="srt"><option value="rk">추천 순</option><option value="p">값 싼 순</option><option value="g">5년 동안 덜 드는 돈 많은 순</option><option value="on">옵션 많은 순</option><option value="km">주행거리 짧은 순</option><option value="y">연식 새 차 순</option></select>
@@ -1252,7 +1254,8 @@ details li{margin-bottom:10px;font-size:19px}
 <li><b>실내가 넓습니다.</b> 바닥이 평평하고 앞뒤 바퀴 사이가 길어서(아이오닉5는 3m) 같은 값의 차보다 뒷자리가 넓습니다.</li>
 <li><b>차에서 전기를 꺼내 쓸 수 있습니다(V2L).</b> 캠핑·정전 때 가전제품을 꽂아 쓸 수 있습니다.</li>
 <li><b>겨울 성능이 낫습니다.</b> 열펌프(히트펌프)와 배터리 온도 관리가 좋아 겨울에 주행거리가 덜 줄고 충전도 덜 느려집니다(열펌프는 차마다 옵션 확인).</li>
-<li><b>새 차라 보증이 많이 남습니다.</b> 목록의 E-GMP 차는 대부분 2024년식이라 배터리 보증(보통 10년 16만km, 다음 주인에게 이어지는지 확인)이 길게 남습니다. 예전 전용 뼈대가 아닌 전기차(코나 EV·볼트)는 배터리 화재로 큰 리콜이 있었습니다.</li>
+<li><b>새 차라 보증이 많이 남습니다.</b> 목록의 E-GMP 차는 대부분 2024년식이라 배터리 보증(현대·기아 10년 20만km, 다음 주인에게 이어지는지 확인)이 길게 남습니다. 예전 전용 뼈대가 아닌 전기차(코나 EV·볼트)는 배터리 화재로 큰 리콜이 있었습니다.</li>
+<li><b>카드의 "배터리 보증 남음"</b>은 20만km에서 지금 주행거리를 뺀 값입니다. 보증은 처음 등록한 날부터 10년이 지나도 끝나므로, 둘 중 먼저 닿는 쪽이 끝입니다. 정확한 보증 조건과 남은 기간은 현대·기아 서비스센터에 차대번호로 물어봅니다.</li>
 <li><b>EV3는 E-GMP지만 400V 방식</b>이라 초고속 충전이 약 30분으로 아이오닉5·6보다 느립니다. 크기도 작은 SUV입니다.</li>
 <li>이번 조건(3,000만 원 이하)에서 EV6는 사고·주행 조건을 넘는 차가 30위 안에 들지 못했습니다.</li>
 </ul></details>
@@ -1272,7 +1275,7 @@ details li{margin-bottom:10px;font-size:19px}
 
 <details><summary>계산 방법</summary><ul>
 <li>5년 동안 드는 돈 = 차값 + 5년 기름값 + 5년 자동차세. 1,800만 원짜리 2.7 가솔린 차(5년 약 3,385만 원)와 비교했습니다.</li>
-<li>2.7 가솔린은 짧은 시내 주행에서 1L에 6km, 하이브리드는 그랜저·K7 14km(K8 15km), 쏘나타·K5 16km, 니로·코나·아반떼 18km로 잡았습니다. 전기차 충전비는 1km에 약 70원입니다.</li>
+<li>2.7 가솔린은 짧은 시내 주행에서 1L에 6km, 하이브리드는 그랜저·K7 14km(K8 15km), 쏘나타·K5 16km, 니로·코나·아반떼·아이오닉 18km로 잡았습니다. 전기차 충전비는 1km에 약 70원입니다.</li>
 <li>고속도로에서는 가솔린 11km, 하이브리드 16~20km로 잡았습니다.</li>
 <li>자동차세(교육세 포함): 2.7 가솔린 70만, 2.4 하이브리드 61만, 2.0 하이브리드 52만, 1.6 하이브리드 29만, 전기차 13만 원. 오래된 차는 세금이 조금씩 줄어듭니다.</li>
 <li>나중에 팔 때 값, 보험료, 배터리 수리비는 넣지 않았습니다. 2018년 이전 하이브리드와 전기차는 배터리 보증이 남았는지 꼭 확인합니다.</li>
@@ -1293,7 +1296,8 @@ const cmp={rk:(a,b)=>a.rk-b.rk,p:(a,b)=>a.p-b.p||a.rk-b.rk,g:(a,b)=>b.g-a.g||a.r
 function render(p,keep){const list=p.querySelector('.list');const cs=[...list.children];const v=c=>({rk:+c.dataset.rk,p:+c.dataset.p,g:+c.dataset.g,on:+c.dataset.on,km:+c.dataset.km,y:+c.dataset.y});
 cs.sort((a,b)=>cmp[srt.value](v(a),v(b))).forEach(c=>list.appendChild(c));if(!keep)p.dataset.n=5;const n=+p.dataset.n;const want=[...opf.querySelectorAll('input:checked')].map(x=>x.value);let i=0;
 cs.forEach(c=>{const has=c.dataset.ops.split('|');const ok=want.every(w=>has.includes(w));if(ok)i++;c.classList.toggle('hid',!ok||i>n);c.classList.toggle('top',ok&&i===1);c.querySelector('.rk').textContent=ok?i:'';c.querySelector('.rec').style.display=srt.value==='rk'?'none':'';});
-p.querySelector('.cnt').textContent=(want.length?want.join('·')+' 모두 있는 차 ':'모두 ')+i+'대'+(cs.length<30&&!want.length?' (조건에 맞는 차 전부, 30대가 안 됨)':'');const m=p.querySelector('.more');const left=i-n;m.style.display=left>0?'':'none';m.textContent='5대 더 보기 (남은 '+left+'대)';}
+p.querySelector('.cnt').textContent=(want.length?want.join('·')+' 모두 있는 차 ':'모두 ')+i+'대'+(cs.length<30&&!want.length?' (조건에 맞는 차 전부, 30대가 안 됨)':'');let e=p.querySelector('.none');if(!e){e=document.createElement('p');e.className='none';p.querySelector('.list').before(e);}e.style.display=i?'none':'';e.textContent='고른 옵션이 모두 있는 차가 없습니다. 옵션을 하나씩 빼 보거나 "옵션 고른 것 모두 풀기"를 누릅니다.';const m=p.querySelector('.more');const left=i-n;m.style.display=left>0?'':'none';m.textContent='5대 더 보기 (남은 '+left+'대)';}
+document.querySelectorAll('#p-ev .car').forEach(c=>{const km=+c.dataset.km,left=Math.max(0,20-km);const d=document.createElement('div');d.className='wr';d.innerHTML='배터리 보증 20만km 중 <b>'+left.toFixed(1)+'만km 남음</b> ('+Math.round(km/20*100)+'% 씀)';c.querySelector('.ci').after(d);});
 document.querySelectorAll('.panel').forEach(p=>{render(p);p.querySelector('.more').onclick=()=>{p.dataset.n=+p.dataset.n+5;render(p,1);};});
 const all=()=>document.querySelectorAll('.panel').forEach(p=>render(p));srt.onchange=all;opf.onchange=all;document.getElementById('opclr').onclick=()=>{opf.querySelectorAll('input').forEach(x=>x.checked=false);all();};
 </script>
