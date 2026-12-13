@@ -68,6 +68,10 @@ details[open] summary::before{content:"- "}
 details[open] summary{margin-bottom:8px}
 details ul{padding-left:22px;margin:0}
 details li{margin-bottom:10px;font-size:19px}
+h3{font-size:20px;margin:26px 0 10px}
+.pts{padding-left:22px}.pts li{margin-bottom:10px;font-size:19px}
+.ctl input{width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:10px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;margin-bottom:10px}
+#ln-out p{margin:0 0 6px}
 </style></head>
 <body><main>
 <h1>중고차 비교<br>하이브리드·전기차</h1>
@@ -1583,6 +1587,40 @@ details li{margin-bottom:10px;font-size:19px}
  </div>
 </div><button class="more"></button></div>
 
+<h2>할부로 살 때</h2>
+<p>할부는 금융회사가 차값을 매매상사에 먼저 내주고, 내가 매달 나눠 갚는 방식입니다. 대출금만큼 차에 저당이 잡히고, 다 갚은 뒤 말소하면 풀립니다.</p>
+<h3>돈 빌리는 곳</h3>
+<table>
+<thead><tr><th>어디서</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>은행 오토론</td><td>보통 금리가 가장 낮음. 앱에서 미리 한도·금리를 받아 두고 계약 때 실행. 차 나이 제한이 있을 수 있음</td></tr>
+<tr><td>딜러가 연결하는 캐피탈</td><td>가장 간편(당일 처리). 금리가 높은 편이고 딜러 수수료가 금리에 섞여 있을 수 있음</td></tr>
+<tr><td>카드사 오토할부</td><td>카드로 결제한 뒤 할부로 바꿈. 매매상사가 카드 결제를 받아 주는지 먼저 확인</td></tr>
+<tr><td>신용대출</td><td>차에 저당이 안 잡힘. 금리는 사람마다 다름</td></tr>
+</tbody></table>
+<h3>순서</h3>
+<ol class="pts">
+<li>차를 고르기 전에 은행 오토론과 캐피탈 두세 곳에서 <b>한도와 금리를 미리 조회</b>합니다.</li>
+<li>차를 정하면 계약금만 내고 계약합니다.</li>
+<li>대출을 실행하면 금융회사가 <b>매매상사 계좌로 바로</b> 보냅니다. 딜러 개인 계좌로 보내지 않습니다.</li>
+<li>다음 달부터 매달 갚습니다. 다 갚으면 저당 말소를 신청합니다.</li>
+</ol>
+<h3>할부 계산기</h3>
+<div class="ctl" id="loan">
+<label for="ln-p">차값 (만 원)</label><input id="ln-p" type="number" inputmode="numeric" value="2000" step="10">
+<label for="ln-d">먼저 내는 돈 (만 원)</label><input id="ln-d" type="number" inputmode="numeric" value="0" step="100">
+<label for="ln-r">금리 (1년, %)</label><input id="ln-r" type="number" inputmode="decimal" value="6" step="0.5">
+<label for="ln-n">기간</label><select id="ln-n"><option value="24">2년 (24개월)</option><option value="36">3년 (36개월)</option><option value="48">4년 (48개월)</option><option value="60" selected>5년 (60개월)</option></select>
+<div class="box" id="ln-out"></div>
+</div>
+<p class="note">원리금 균등 상환(매달 같은 돈)으로 계산했습니다. 수수료, 보험료, 이전 비용은 넣지 않았습니다. 실제 금리는 사람과 금융회사마다 다르니 조회해서 넣으세요.</p>
+<ul class="pts">
+<li><b>금리만 보지 말고 총 상환액</b>을 비교합니다. 수수료가 붙으면 같은 금리여도 달라집니다.</li>
+<li><b>중도상환수수료</b>(빨리 갚을 때 내는 돈)가 얼마인지 묻습니다.</li>
+<li>딜러가 <b>"할부 하면 차값을 깎아 주겠다"</b>고 하면, 높은 금리로 되돌려받는 경우가 많으니 총액으로 따집니다.</li>
+<li>할부 이자는 카드의 "5년 동안 덜 듦"을 그만큼 깎아 먹습니다. 예를 들어 2,000만 원 전액을 6%로 5년 할부하면 이자가 약 320만 원입니다. 먼저 내는 돈을 늘리고 기간을 짧게 잡을수록 좋습니다.</li>
+</ul>
+
 <details><summary>보험 사고 기록 보는 법</summary><ul>
 <li><b>보험으로 고친 사고만 나옵니다.</b> 자기 돈으로 고친 수리는 기록에 없어서, "사고 없음"이 곧 무사고라는 뜻은 아닙니다.</li>
 <li><b>금액보다 고친 곳이 중요합니다.</b> 범퍼·문짝만 바꿔도 100만~200만 원이 나옵니다. 차 뼈대(프레임)를 고쳤는지는 성능점검기록부에서 확인합니다.</li>
@@ -1672,5 +1710,11 @@ p.querySelector('.cnt').textContent=(want.length?want.join('·')+' 모두 있는
 document.querySelectorAll('#p-ev .car, #p-i6 .car').forEach(c=>{const km=+c.dataset.km,left=Math.max(0,20-km);const d=document.createElement('div');d.className='wr';const wy=(c.dataset.wy||'').split('.');d.innerHTML='배터리 보증 20만km 중 <b>'+left.toFixed(1)+'만km 남음</b> ('+Math.round(km/20*100)+'% 씀)'+(wy[1]?', 기간은 '+wy[0]+'년 '+(+wy[1])+'월까지':'');c.querySelector('.ci').after(d);});
 document.querySelectorAll('.panel').forEach(p=>{render(p);p.querySelector('.more').onclick=()=>{p.dataset.n=+p.dataset.n+5;render(p,1);};});
 const all=()=>document.querySelectorAll('.panel').forEach(p=>render(p));srt.onchange=all;opf.onchange=all;document.getElementById('opclr').onclick=()=>{opf.querySelectorAll('input').forEach(x=>x.checked=false);all();};
+
+(()=>{const $=id=>document.getElementById(id);const f=n=>Math.round(n).toLocaleString('ko-KR');
+function calc(){const P=Math.max(0,(+$('ln-p').value-+$('ln-d').value))*1e4,r=+$('ln-r').value/1200,n=+$('ln-n').value;
+const m=P?(r?P*r/(1-Math.pow(1+r,-n)):P/n):0;const tot=m*n,it=tot-P;
+$('ln-out').innerHTML=P?'<p>빌리는 돈 <b>'+f(P/1e4)+'만 원</b></p><p class="big">매달 약 '+f(m/1e4*10)/10+'만 원</p><p>'+n+'개월 동안 갚는 돈 '+f(tot/1e4)+'만 원 (이자 <b>'+f(it/1e4)+'만 원</b>)</p>':'<p>빌리는 돈이 없습니다.</p>';}
+['ln-p','ln-d','ln-r','ln-n'].forEach(id=>$(id).addEventListener('input',calc));calc();})();
 </script>
 </body></html>
