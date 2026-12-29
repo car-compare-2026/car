@@ -1,97 +1,180 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>전기 세단 중고 비교</title>
+<title>전기차 중고 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+:root{color-scheme:light;--bg:#f6f4ef;--card:#fff;--ink:#22201c;--sub:#6b665d;--line:#e2ddd3;--soft:#f3efe7;--tag:#7a4b2a;--tag-bg:#f5e9dc;--ok:#2f7a3b;--mid:#875b00;--mid-bg:#fff4d6;--no:#b03024;--no-bg:#fbeae7}
 *{box-sizing:border-box}
-html{font-size:20px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:#000;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all}
-main{max-width:600px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:30px;margin:0 0 6px;line-height:1.3}
-.sub{font-size:18px;margin:0 0 22px;color:#222}
-h2{font-size:25px;margin:34px 0 12px;padding-bottom:6px;border-bottom:4px solid #000;line-height:1.3}
-p{margin:0 0 12px}
-.box{border:3px solid #003a8c;border-radius:14px;padding:16px;background:#f2f6ff}
-.box p{font-size:21px;margin:0 0 10px}.box p:last-child{margin:0}
-b{font-weight:800}
-.big{font-size:24px;font-weight:800}
-table{width:100%;border-collapse:collapse;font-size:20px;margin:6px 0 8px}
-th{background:#1f2a3a;color:#fff;text-align:left;padding:10px 8px;font-weight:800}
-td{padding:11px 8px;border-bottom:2px solid #c9ced6;vertical-align:middle}
-td.n{text-align:right;font-weight:800;white-space:nowrap}
-tr.hl td{background:#e7f6ec}
-.note{font-size:18px;color:#111;margin-top:6px}
-.tag{display:inline-block;padding:4px 14px;border-radius:999px;font-size:19px;font-weight:800}
-.z{background:#00632e;color:#fff}.ok{background:#c8ecd4;color:#00401d;border:2px solid #00632e}.mid{background:#ffd23f;color:#000;border:2px solid #8a6a00}.warn{background:#b3000c;color:#fff}
-.ctab td:first-child{width:1%;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
-.tabs button{font:inherit;font-size:20px;font-weight:800;padding:12px 6px;border:3px solid #000;border-radius:12px;background:#fff;color:#000;line-height:1.3}
-.tabs button small{display:block;font-size:16px;font-weight:600}
-.tabs button.on{background:#003a8c;border-color:#003a8c;color:#fff}
-.panel{display:none}.panel.on{display:block}
-.car{border:3px solid #555;border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.car.first{border:5px solid #003a8c}
-.car.hid{display:none}
-.ctl{border:3px solid #000;border-radius:12px;padding:12px;margin:0 0 14px;background:#f5f5f5}
-.ctl label{display:block;font-size:19px;font-weight:800;margin:0 0 4px}
-.ctl select{width:100%;font:inherit;font-size:20px;padding:10px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;margin-bottom:10px}
-.lbl{font-size:19px;font-weight:800;margin:0 0 6px}
-.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.chk label{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;margin:0;padding:8px;border:2px solid #000;border-radius:8px;background:#fff}
-.chk input{width:24px;height:24px;margin:0;flex:none}
-.chk label:has(input:checked){background:#003a8c;color:#fff;border-color:#003a8c}
-#opclr{margin-top:10px;width:100%;font:inherit;font-size:18px;font-weight:800;padding:10px;border:2px solid #000;border-radius:8px;background:#fff;color:#000}
-.rec{font-size:16px;font-weight:700;color:#444;margin-left:auto;white-space:nowrap}
-.lb.opt{background:#1f2a3a}
-.car.first{border:3px solid #555}.car.top{border:5px solid #003a8c}
-.cnt{font-size:18px;font-weight:700;margin:0 0 10px}
-.none{font-size:19px;border:3px dashed #000;border-radius:12px;padding:14px;margin:0 0 12px}
-.wr{font-size:19px;margin-top:6px}.wr b{color:#00632e}
-.cn{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.rk{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border-radius:50%;background:#003a8c;color:#fff;font-size:22px;font-weight:800}
-.cn a{font-size:24px;font-weight:800;color:#003a8c;text-decoration:underline}
-.cp{font-size:30px;font-weight:800;margin:2px 0}
-.ci{font-size:20px;margin-bottom:8px}
-.col{font-weight:800;padding:0 8px;border-radius:6px;border:2px solid #000}
-.col.bk{background:#000;color:#fff}.col.wh{background:#fff;color:#000}.col.ot{background:#ddd;color:#000}
-.gain{font-size:21px;color:#00632e;margin-top:10px}
-.pb{font-size:18px;margin-bottom:8px}
-.pc{font-size:19px;margin-top:4px}
-.lb{display:inline-block;font-size:17px;font-weight:800;padding:1px 8px;border-radius:6px;color:#fff;margin-right:4px}
-.lb.good{background:#00632e}.lb.bad{background:#b3000c}
-.more{display:block;width:100%;font:inherit;font-size:21px;font-weight:800;padding:14px;border:0;border-radius:12px;background:#003a8c;color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+::selection{background:var(--tag-bg)}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tag);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:60px}
+.brand{font-weight:750;font-size:18px;text-decoration:none}
+.top nav{display:flex;gap:24px;flex:1}
+.top nav a{text-decoration:none;color:var(--sub);font-weight:550}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+.top p{color:var(--sub);font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(330px,5fr) 8fr;gap:56px;padding-top:44px;padding-bottom:44px;align-items:start}
+h1{font-size:34px;line-height:1.3;letter-spacing:-.025em;font-weight:750;margin-bottom:14px}
+.intro>div p{color:var(--sub);max-width:46ch}
+.picks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px}
+.picks li{padding:20px 22px;font-size:15px;color:var(--sub)}
+.picks li+li{border-left:1px solid var(--line)}
+.picks a{display:block;color:var(--ink);font-weight:650;font-size:17px;line-height:1.4;min-height:48px}
+.pl{color:var(--tag);font-weight:650}
+.pp{font-size:30px;font-weight:750;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.5}
+.pp small{font-size:15px;font-weight:550;margin-left:3px;letter-spacing:0}
+.work{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:8px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh h2,.rh h2{font-size:20px;font-weight:700}
+.sh button{border:0;background:none;color:var(--tag);font-weight:600;font-size:15px;cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:3px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0}
+legend{float:left;width:100%;font-weight:650;margin-bottom:6px;font-size:15px}
+legend+*{clear:both}
+.side fieldset>label{display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer;font-size:15px}
+.side label:hover span{text-decoration:underline;text-underline-offset:3px}
+.side label span{flex:1}
+.side label i{font-style:normal;color:var(--sub);font-variant-numeric:tabular-nums}
+input[type=checkbox]{accent-color:var(--tag);width:17px;height:17px;margin:0;flex:none;cursor:pointer}
+input[type=range]{accent-color:var(--tag);width:100%;margin:0 0 8px}
+.rng label{justify-content:space-between}
+.rng output{font-weight:650;font-variant-numeric:tabular-nums}
+.rh{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
+.rh p{color:var(--sub);font-size:15px}
+#tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;font-variant-numeric:tabular-nums}
+#tb thead th{position:sticky;top:60px;z-index:2;background:var(--soft);border-bottom:1px solid var(--line);padding:0;text-align:left;font-size:14px;font-weight:600;white-space:nowrap}
+#tb thead th:first-child{border-top-left-radius:13px}#tb thead th:last-child{border-top-right-radius:13px;padding:0 14px 0 6px}
+#tb thead button{border:0;background:none;padding:11px 12px;font-weight:600;cursor:pointer;color:var(--sub);width:100%;text-align:inherit}
+#tb thead button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#tb th[aria-sort] button{color:var(--ink)}
+#tb th[aria-sort] button::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:var(--tag);vertical-align:-1px}
+#tb th[aria-sort=descending] button::after{border-top-color:transparent;border-bottom-color:var(--tag);vertical-align:4px}
+.n{text-align:right!important}
+.row td{padding:13px 12px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+tbody .row:first-child td{border-top:0}
+.row{cursor:pointer;transition:background .15s}
+.row:hover,.row.open{background:#fbf9f5}
+.rk{font-weight:700;font-size:17px}
+.hold{color:var(--mid);font-weight:650;font-size:14px}
+.row td.car{white-space:normal;min-width:210px}
+.car button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:650;font-size:16px;line-height:1.4;display:block}
+.car p{color:var(--sub);font-size:14px}
+.sw{color:var(--tag);font-weight:650}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #9b948a;margin-right:5px;vertical-align:-1px}
+.price{font-weight:750;font-size:19px;letter-spacing:-.01em}
+.lo{color:var(--ok);font-weight:600}.hi{color:var(--no);font-weight:600}.q{color:var(--sub)}
+.row small{display:block;color:var(--sub);font-size:13.5px;font-weight:400;letter-spacing:0}
+.st{font-weight:600}.st.clean{color:var(--ok)}.st.weld,.st.frame{color:var(--no)}.st.unknown,.st.bolt{color:var(--mid)}
+.det td{padding:0 12px 20px 56px;background:#fbf9f5}
+.dgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px;padding-top:6px}
+.dgrid h3{font-size:15px;margin-bottom:4px}
+.dgrid ul{padding-left:18px;font-size:15px}
+.dgrid p{font-size:15px}
+.go{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:8px}
+.go:hover{background:var(--tag)}
+.none{padding:36px 0;font-size:17px}
+.note{color:var(--sub);font-size:14.5px;max-width:92ch;margin-top:12px}
+main>section+section:not(.work){margin-top:76px}
+section>h2{font-size:26px;font-weight:750;letter-spacing:-.02em;margin-bottom:18px}
+h3{font-size:18px;font-weight:700}
+.tw{overflow-x:auto}
+.cmpt,.read table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:15.5px}
+.cmpt th,.cmpt td,.read th,.read td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+.cmpt small{display:block;color:var(--sub);font-weight:400}
+.cmpt thead th,.read thead th{background:var(--soft);border-top:0;font-weight:650}
+.cmpt tbody th{font-weight:600;color:var(--sub);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+.two h3{margin-bottom:6px}
+.read{columns:2;column-gap:56px}
+.read>h2{column-span:all}
+.read h3{margin:26px 0 8px;break-after:avoid}
+.read>h3:first-of-type{margin-top:0}
+.read p{margin-bottom:12px}
+.read table{margin:6px 0 10px;break-inside:avoid;font-size:15px}
+.read th,.read td{padding:9px 11px}
+.read small{color:var(--sub)}
+.read .box{background:var(--tag-bg);border-radius:10px;padding:14px 18px;margin:0 0 14px;break-inside:avoid}
+.read .box p:last-child{margin:0}
+.read ul,.read ol{padding-left:20px;margin:0 0 14px}.read li{margin-bottom:7px}
+.read tr.hl td{background:var(--tag-bg)}
+#loan{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;align-items:center;margin-bottom:12px}
+#loan input,#loan select{padding:8px 11px;border:1px solid #b9b1a4;border-radius:8px;background:#fff;width:100%}
+#loan .box{grid-column:1/-1;margin:6px 0 0}
+.big{font-size:24px;font-weight:750}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:650;font-size:17px;cursor:pointer}
+summary:hover{color:var(--tag)}
+details ul{padding-left:20px;margin-top:10px}details li{margin-bottom:7px;font-size:15.5px}
+main{padding-bottom:110px}
+.bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(34,32,28,.24)}
+.bar[hidden]{display:none}
+.bar button,.dh button{border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;background:transparent;color:inherit}
+.bar button:hover{text-decoration:underline}
+.bar .pri{background:#fff;color:var(--ink)}.bar .pri:disabled{opacity:.5;cursor:default;text-decoration:none}
+dialog{border:0;border-radius:16px;padding:26px 30px;width:min(1180px,94vw);max-height:90vh;color:var(--ink);background:var(--bg);box-shadow:0 20px 60px rgba(34,32,28,.3)}
+dialog::backdrop{background:rgba(34,32,28,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h2{font-size:22px}.dh button{background:var(--ink);color:#fff}
+.best{font-weight:700;color:var(--ok)}
+@media(max-width:1180px){.intro{grid-template-columns:1fr;gap:26px}.dgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.read table{display:block;overflow-x:auto}.wrap{padding:0 16px}.work{grid-template-columns:1fr}.side{position:static;max-height:none}.ops,.side fieldset{columns:2}.rng{columns:1!important}.read{columns:1}.two,.dg,.dgrid,.picks{grid-template-columns:1fr}.picks li+li{border-left:0;border-top:1px solid var(--line)}.picks a{min-height:0}.top .wrap{gap:16px}.top nav{overflow-x:auto;gap:16px;white-space:nowrap}.top p,.top .brand{display:none}.rh{display:block}
+#tb thead{display:none}#tb,#tb tbody{display:block}.row{display:grid;grid-template-columns:auto 1fr auto;padding:12px 14px;border-top:1px solid var(--line);gap:2px 12px}.row td{border:0;padding:0;white-space:normal}.row td:nth-child(4),.row td:nth-child(6){display:none}.row td:nth-child(5){grid-column:2;text-align:left!important}.row td:nth-child(7){text-align:left!important;grid-column:2}.row td:nth-child(8){grid-column:2}.row td:nth-child(9){grid-column:3;grid-row:2}.det,.det td{display:block}.det td{padding:0 14px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
 
-details{border:3px solid #000;border-radius:12px;padding:12px 14px;margin-top:14px}
-details summary{font-size:21px;font-weight:800;cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"+ "}
-details[open] summary::before{content:"- "}
-details[open] summary{margin-bottom:8px}
-details ul{padding-left:22px;margin:0}
-details li{margin-bottom:10px;font-size:19px}
-.src{display:inline-block;font-size:16px;font-weight:800;padding:0 8px;border-radius:6px;margin-bottom:2px}
-.src.kb{background:#ffe9a8;color:#5a4200;border:2px solid #8a6a00}.src.en{background:#ffd9d9;color:#7a0000;border:2px solid #b3000c}
-.tag.warn{margin-bottom:4px}
-.tag.nw{background:#0b3d91;color:#fff;margin-bottom:4px}
-h3{font-size:20px;margin:26px 0 10px}
-.pts{padding-left:22px}.pts li{margin-bottom:10px;font-size:19px}
-
-.ctl input[type=number]{width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:10px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;margin-bottom:10px}
-#ln-out p{margin:0 0 6px}
-.swa{display:inline-block;margin:2px 0 4px;padding:2px 10px;border-radius:6px;background:#e6f0ff;color:#0b3d91;border:2px solid #0b3d91;font-size:17px;font-weight:800}
-
-.wx{color:#b00020;font-weight:700}
-
-</style></head>
-<body><main>
-<h1>전기 세단 중고 비교<br>아이오닉6 · 테슬라 모델3 · 폴스타2</h1>
-<p class="sub">2026년 12월 24일 확인 · 2,700만 원 미만 · 엔카 + K카 + KB차차차<br>렌터카·영업용이었던 차, 침수·전손 차, 큰 사고 차(내 차 수리비 400만 원 넘음), 보험 이력을 감춘 차는 뺌</p>
-<h2>들어가며</h2>
-<p>2.7 가솔린 차 대신 무엇을 살까에서 시작해 하이브리드와 전기차를 견줬고, <b>전기 세단</b>으로 정했습니다. 이 페이지는 국산·수입 상관없이 <b>2,700만 원 미만으로 살 수 있는 전기 세단</b>을 모두 모아, 같은 기준으로 거르고 순위를 매겼습니다.</p>
-<div class="box">
-<p><b>2,700만 원 미만에서 실제로 고를 수 있는 전기 세단은 세 가지</b>입니다: 현대 아이오닉6, 테슬라 모델3(2019~2021년식), 폴스타2(2022년식).</p>
-<p>제네시스 G80 전동화·기아 EV4·포르쉐 타이칸·모델3 하이랜드도 이 값에 몇 대 있지만 모두 렌터카·리스 승계이거나 중복 매물이었습니다. 르노 SM3 Z.E.는 한 번 충전으로 200km 남짓이라 뺐습니다.</p>
-</div>
-<h2>1. 왜 전기차인가</h2>
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">전기차 중고 비교</a>
+<nav><a href="#list">매물</a><a href="#models">차종 비교</a><a href="#cost">비용</a><a href="#loan-s">할부</a><a href="#help">보는 법</a></nav>
+<p>2026년 12월 29일 확인</p>
+</div></header>
+<main id="top">
+<section class="wrap intro">
+<div><h1>2,700만 원 미만으로 살 수 있는<br>힘 좋은 전기차 60대</h1>
+<p>엔카에서 아이오닉6 롱레인지와 비슷하거나 더 센 차 621대의 이력을 모두 읽었습니다. 렌터카였던 차, 전손·침수 차, 내 차 수리비가 400만 원을 넘은 차, 보험 이력을 감춘 차는 뺐습니다.</p></div>
+<ul class="picks"><li><p class="pl">전체 1위</p><a href="https://fem.encar.com/cars/detail/42877630" target="car">아이오닉5 롱레인지 익스클루시브</a><p class="pp">2,340<small>만 원</small></p><p>대전 유성구, 2021년식 10.6만km, 217마력</p><p>내 차 보험 사고 없음, 점검표 수리 없음</p><p>비슷한 29대 중간값보다 50만 원 쌉니다</p></li><li><p class="pl">수원 1위</p><a href="https://fem.encar.com/cars/detail/43122577" target="car">폴스타2 롱레인지 싱글모터</a><p class="pp">2,460<small>만 원</small></p><p>경기 수원시, 2022년식 13.9만km, 231마력</p><p>내 차 보험 사고 없음, 점검표 수리 없음</p><p>비슷한 16대 중간값보다 196만 원 비쌉니다</p></li><li><p class="pl">수리 없는 아이오닉6 1위</p><a href="https://fem.encar.com/cars/detail/43318083" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><p class="pp">2,540<small>만 원</small></p><p>대전 유성구, 2022년식 10.2만km, 229마력</p><p>보험 사고 1건 105만 원, 점검표 수리 없음</p><p>비슷한 11대 중간값보다 130만 원 쌉니다</p></li></ul>
+</section>
+<section class="wrap work" id="list">
+<form class="side" id="flt" aria-label="매물 거르기">
+<div class="sh"><h2>거르기</h2><button type="reset">모두 풀기</button></div>
+<fieldset><legend>차종</legend><label><input type="checkbox" name="m" value="아이오닉6"><span>아이오닉6</span><i>6</i></label><label><input type="checkbox" name="m" value="아이오닉5"><span>아이오닉5</span><i>26</i></label><label><input type="checkbox" name="m" value="EV6"><span>EV6</span><i>12</i></label><label><input type="checkbox" name="m" value="모델3"><span>모델3</span><i>10</i></label><label><input type="checkbox" name="m" value="폴스타2"><span>폴스타2</span><i>5</i></label><label><input type="checkbox" name="m" value="e-트론"><span>e-트론</span><i>1</i></label></fieldset>
+<fieldset><legend>조건</legend><label><input type="checkbox" name="k" value="sw"><span>수원에 있는 차</span><i>25</i></label><label><input type="checkbox" name="k" value="hp"><span>229마력 이상</span><i>45</i></label><label><input type="checkbox" name="k" value="zero"><span>사고 기록·수리 없음</span><i>9</i></label><label><input type="checkbox" name="k" value="ok"><span>보류한 차 숨기기</span><i>15</i></label></fieldset>
+<fieldset class="rng"><legend>값과 주행</legend>
+<label for="fp">값 <output id="fpo"></output></label><input type="range" id="fp" min="1800" max="2700" step="50" value="2700">
+<label for="fk">주행 <output id="fko"></output></label><input type="range" id="fk" min="8" max="29" step="1" value="29"></fieldset>
+<fieldset class="ops"><legend>꼭 있어야 하는 옵션</legend><label><input type="checkbox" name="o" value="통풍 시트"><span>통풍 시트</span></label><label><input type="checkbox" name="o" value="열선 시트"><span>열선 시트</span></label><label><input type="checkbox" name="o" value="후측방 경보"><span>후측방 경보</span></label><label><input type="checkbox" name="o" value="360캠"><span>360캠</span></label><label><input type="checkbox" name="o" value="선루프"><span>선루프</span></label><label><input type="checkbox" name="o" value="HUD"><span>HUD</span></label><label><input type="checkbox" name="o" value="메모리 시트"><span>메모리 시트</span></label><label><input type="checkbox" name="o" value="전동 트렁크"><span>전동 트렁크</span></label><label><input type="checkbox" name="o" value="내비"><span>내비</span></label><label><input type="checkbox" name="o" value="차선 이탈 경보"><span>차선 이탈 경보</span></label><label><input type="checkbox" name="o" value="디지털 사이드미러"><span>디지털 사이드미러</span></label></fieldset>
+</form>
+<div class="res">
+<div class="rh"><h2 id="cnt" aria-live="polite"></h2><p>행을 누르면 자세한 내용이 펼쳐집니다. 제목을 누르면 그 순서로 다시 놓입니다.</p></div>
+<table id="tb"><thead><tr>
+<th data-s="r" class="n"><button>순위</button></th><th data-s="m"><button>차</button></th><th data-s="p" class="n"><button>값(만 원)</button></th><th data-s="d" class="n"><button>중간값 대비</button></th><th data-s="km" class="n"><button>주행</button></th><th data-s="hp" class="n"><button>마력</button></th><th data-s="bk" class="n"><button>배터리 보증</button></th><th data-s="my"><button>사고·수리</button></th><th>비교</th>
+</tr></thead><tbody></tbody></table>
+<p class="none" hidden>고른 조건에 모두 맞는 차가 없습니다. 조건을 하나씩 풀어 보세요.</p>
+<p class="note">중간값은 엔카에서 트림이 같고 연식 1년, 주행 2만km 안쪽인 차들의 가운데 값입니다. 렌터카였던 차도 섞여 있습니다. "보류"는 점검표가 없거나, 사고차이거나, 보험 수리비가 정해지지 않았거나, 중간값보다 200만 원 넘게 싼데 이유를 확인하지 못한 차입니다.</p>
+</div></section>
+<section class="wrap" id="models"><h2>차종 비교</h2>
+<div class="tw"><table class="cmpt"><thead><tr><th></th><th>아이오닉6</th><th>아이오닉5</th><th>EV6</th><th>테슬라 모델3</th><th>폴스타2</th></tr></thead><tbody>
+<tr><th>이 값의 매물</th><td>2022~2023년식 롱레인지</td><td>2021~2024년식 롱레인지</td><td>2021~2023년식 롱레인지</td><td>2019~2021년식</td><td>2022년식 싱글모터</td></tr>
+<tr><th>최고출력</th><td>229마력<br>AWD 325마력</td><td>2022년형까지 217마력, AWD 305마력<br>2023년형부터 229마력</td><td>229마력<br>4WD 325마력</td><td>약 280마력<br>AWD 약 350마력</td><td>231마력</td></tr>
+<tr><th>배터리와 주행거리</th><td>77.4kWh, 약 524km</td><td>72.6kWh, 약 429km<br>2023년형부터 77.4kWh, 약 458km</td><td>77.4kWh, 약 475km</td><td>롱레인지 약 446km<br>스탠다드 약 350km</td><td>약 78kWh, 약 417km</td></tr>
+<tr><th>급속 충전(10→80%)</th><td>약 18분</td><td>약 18분</td><td>약 18분</td><td>약 25~30분</td><td>30분 넘음</td></tr>
+<tr><th>배터리 보증</th><td>10년 20만km</td><td>10년 16만km</td><td>10년 16만km</td><td>8년, 롱레인지 19.2만km<br>스탠다드 16만km</td><td>8년 16만km</td></tr>
+<tr><th>차체</th><td>세단. 뒷자리 머리 공간이 낮음</td><td>해치백형. 실내가 가장 넓음</td><td>해치백형. 아이오닉5보다 낮고 단단함</td><td>세단</td><td>세단형. 뒷자리가 좁음</td></tr>
+<tr><th>정비</th><td>현대 서비스센터·블루핸즈</td><td>현대 서비스센터·블루핸즈</td><td>기아 서비스센터·오토큐</td><td>테슬라 서비스센터만. 예약이 밀리는 편</td><td>볼보 서비스센터. 수리비가 비싼 편</td></tr>
+</tbody></table></div>
+<p class="note">주행거리는 바퀴 두 개를 굴리는 모델의 국내 인증값에 가까운 수치이고, 휠 크기와 연식에 따라 다릅니다. 테슬라는 마력을 공식으로 밝히지 않아 추정치입니다. 아이오닉5와 EV6의 배터리 보증은 엔카 표시를 따랐습니다. K카는 같은 연식 아이오닉5를 20만km로 적어 두어, 사기 전에 차대번호로 확인해야 합니다. 아우디 e-트론은 한 대뿐이라 표에서 뺐습니다.</p>
+<div class="two">
+<div><h3>기본은 아이오닉6</h3><p>이 값대에서 배터리 보증 거리가 가장 길고 한 번 충전으로 가장 멀리 갑니다. 고속도로 출장이 많다면 공기 저항이 작은 아이오닉6가 유리합니다. 스탠다드(E-Value+)는 151마력이라 뺐습니다.</p></div>
+<div><h3>더 싸게, 더 넓게는 아이오닉5와 EV6</h3><p>충전 속도와 정비망은 아이오닉6와 같거나 비슷합니다. 아이오닉5는 2022년형까지 217마력이라 힘이 조금 약합니다. 둘 다 보증 거리가 짧게 표시되니 남은 보증을 꼭 봅니다.</p></div>
+<div><h3>외제차는 수리비까지 계산</h3><p>모델3는 5~7년 된 차라 배터리 보증이 끝났거나 곧 끝납니다. 폴스타2는 보증이 2030년까지 남지만 충전이 느립니다. 두 차 모두 보험료와 수리비를 먼저 알아봅니다.</p></div>
+</div></section>
+<section class="wrap read" id="cost"><h2>전기차로 바꾸면 얼마나 아끼나</h2>
 <div class="box">
 <p>비교 기준: <b>1,800만 원짜리 2.7 가솔린 차</b>, 1년 8,000km(출퇴근 + 출장)</p>
 <p class="big">전기차는 1년에 약 250만 원 덜 듭니다.</p>
@@ -128,958 +211,25 @@ h3{font-size:20px;margin:26px 0 10px}
 <tr><td>1년 4만km</td><td class="n">약 1.8년</td></tr>
 </tbody></table>
 
-
-<h2>2. 세 차 비교</h2>
+<h3>차값까지 넣으면: 하이브리드와 비교</h3>
+<p>위 표는 기름값과 세금만 본 것입니다. 비교 대상은 쏘나타·K5급과 그랜저·K7·K8급 하이브리드입니다. 중고 전기차는 하이브리드보다 비싸서, <b>차값까지 넣으면 1년 8,000km에서는 하이브리드가 더 쌉니다.</b></p>
 <table>
-<thead><tr><th></th><th>아이오닉6</th><th>테슬라 모델3</th><th>폴스타2</th></tr></thead>
-<tbody>
-<tr><td>이 값의 매물</td><td>롱레인지 2022~2023년식<br><small>(스탠다드는 뺌)</small></td><td>2019~2021년식, 주행 6~26만km</td><td>2022년식 롱레인지 싱글모터, 주행 8~14만km</td></tr>
-<tr><td>배터리·주행거리(국내 인증)</td><td>롱레인지 77.4kWh 약 524km</td><td>롱레인지 AWD 약 75kWh 약 446km<br>스탠다드 플러스 약 50kWh대 약 350km</td><td>약 78kWh 약 417km</td></tr>
-<tr><td>최고출력</td><td>롱레인지 229마력<br>롱레인지 AWD 325마력</td><td>스탠다드 플러스 약 280마력<br>롱레인지 AWD 약 350마력<br><small>(테슬라는 공식 수치 미공개)</small></td><td>231마력(앞바퀴 굴림)</td></tr>
-<tr><td>급속 충전</td><td><b>가장 빠름</b>(800V, 10→80% 약 18분)</td><td>보통(약 25~30분)</td><td>느린 편(최대 약 150kW, 30분 넘음)</td></tr>
-<tr><td>배터리 보증</td><td><b>10년 20만km</b></td><td>8년, 롱레인지 19.2만km·스탠다드 16만km<br><b>대부분 끝났거나 곧 끝남</b></td><td>8년 16만km<br>2030년까지</td></tr>
-<tr><td>정비</td><td>현대 서비스센터·블루핸즈 어디서나</td><td>테슬라 서비스센터만. 수가 적어 예약이 밀리고 수리비·보험료가 비쌈</td><td>볼보 서비스센터에서 정비. 수리비가 비싼 편</td></tr>
-<tr><td>좋은 점</td><td>충전 빠름, 보증 김, 실내 넓음, 정비 쉬움</td><td>소프트웨어 업데이트, 슈퍼차저, 가속</td><td>단단한 주행감, 구글 내장 화면, 마감</td></tr>
-<tr><td>아쉬운 점</td><td>뒷자리 머리 공간 낮음</td><td>차가 오래됨, 보증 끝남, 통풍 시트·360캠 없음(2019~2021년식)</td><td>충전 느림, 뒷자리 좁음, 매물 적음</td></tr>
-</tbody></table>
-<p class="note">주행거리·충전 시간은 제조사·환경부 발표값을 반올림한 것이고, 연식과 트림마다 조금씩 다릅니다. 보증 조건은 서비스센터에 차대번호로 확인합니다.</p>
+<thead><tr><th>차 종류</th><th style="text-align:right">중고 값</th><th>매물 모습</th><th style="text-align:right">5년 동안 덜 드는 돈</th></tr></thead>
+<tbody><tr><td>중형 하이브리드<br><small>쏘나타·K5</small></td><td class="n">1,850만</td><td>2019~2020년식, 7만km</td><td class="n">810만</td></tr><tr><td>큰 하이브리드<br><small>그랜저·K7·K8</small></td><td class="n">1,890만</td><td>2018~2020년식, 8만km</td><td class="n">660만</td></tr><tr class="hl"><td>아이오닉6 롱레인지</td><td class="n">2,550만</td><td>2022~2023년식, 9만km</td><td class="n">490만</td></tr></tbody></table>
+<p class="note">중고 값은 조사한 매물 중 추천 상위 10대의 가운데 값입니다(하이브리드는 검정·흰색, 2,500만 원 이하, 2018년식부터). 덜 드는 돈 = 1,800만 원짜리 2.7 가솔린과 비교해 5년 기름값·세금에서 아끼는 돈 − 더 낸 차값. 나중에 팔 때 값과 보험료는 넣지 않았습니다.</p>
+<p>많이 탈수록 전기차가 따라잡습니다.</p>
+<table>
+<thead><tr><th>5년 동안 덜 드는 돈</th><th style="text-align:right">1년 8천km</th><th style="text-align:right">1만5천km</th><th style="text-align:right">2만5천km</th><th style="text-align:right">4만km</th></tr></thead>
+<tbody><tr><td>중형 하이브리드<br><small>쏘나타·K5</small></td><td class="n">810만</td><td class="n">1,040만</td><td class="n">1,365만</td><td class="n">1,860만</td></tr><tr><td>큰 하이브리드<br><small>그랜저·K7·K8</small></td><td class="n">660만</td><td class="n">850만</td><td class="n">1,115만</td><td class="n">1,515만</td></tr><tr class="hl"><td>아이오닉6 롱레인지</td><td class="n">490만</td><td class="n">815만</td><td class="n">1,280만</td><td class="n">1,980만</td></tr></tbody></table>
+<p class="note">늘어나는 거리는 고속도로로 보고 계산했습니다(1L에 가솔린 11km, 그랜저급 하이브리드 16km, 쏘나타급 하이브리드 18km).</p>
 <ul class="pts">
-<li><b>2,700만 원 아래에서는 아이오닉6가 가장 낫습니다.</b> 같은 값의 모델3는 5~7년 된 차라 배터리 보증이 대부분 끝났고, 고장 나면 수리비가 큽니다.</li>
-<li><b>모델3는</b> 주행이 짧고 보험 사고가 없는 차를 2,000만 원 안팎에 살 수 있다면 고려할 만합니다. 배터리 상태(SOH) 점검을 꼭 받습니다.</li>
-<li><b>폴스타2는</b> 보증이 2030년까지 남고 차가 비교적 새것이지만, 충전이 느리고 매물이 적습니다.</li>
+<li><b>돈만 보면</b> 1년 2만km쯤까지는 쏘나타·K5 하이브리드가 가장 쌉니다. 아이오닉6 롱레인지는 1년 4만km쯤 타야 쏘나타·K5 하이브리드를 앞섭니다.</li>
+<li><b>큰 하이브리드(그랜저급)와 견주면</b> 1년 2만5천km부터 아이오닉6 롱레인지가 더 쌉니다. 힘도 롱레인지(229마력)가 그랜저 하이브리드보다 셉니다.</li>
+<li><b>값에 안 들어간 것:</b> 하이브리드 매물은 2018~2020년식이라 5년 뒤면 10년이 넘은 차가 되고 배터리 보증도 끝나 갑니다. 아이오닉6 롱레인지(2022~2023년식)는 그때 8~9년차이고 배터리 보증 기간(10년)이 남습니다(20만km를 먼저 넘으면 끝). 대신 전기차는 중고 값이 빨리 떨어지는 편이라, 팔 때 값은 어느 쪽이 유리하다고 단정하기 어렵습니다.</li>
+<li><b>결국</b> 차값을 가장 아끼려면 쏘나타·K5 하이브리드, 그랜저급 크기와 힘을 원하면서 출장으로 많이 타면 아이오닉6 롱레인지가 맞습니다.</li>
 </ul>
-<h2>3. 매물</h2>
-<div class="box">
-<p>엔카는 2026년 12월 24일에 아이오닉6·모델3·폴스타2 일반 판매 매물 319대를 모두 다시 읽었습니다. K카 직영 매물도 봤지만 조건에 맞는 차가 없었습니다. KB차차차는 목록에서 가격과 판매 여부만 다시 확인했습니다. 상세 페이지가 막혀 새로 올라온 차의 보험 이력은 읽지 못했고, 그런 차는 넣지 않았습니다(모델3·폴스타2 포함).</p>
-<p>카드마다 <b>배터리 보증이 얼마나 남았는지</b> 적었습니다. 차종마다 보증이 달라서(아이오닉6 10년 20만km, 모델3·폴스타2 8년 16~19.2만km) 같은 주행거리라도 남은 보증이 다릅니다. 보증이 끝난 차는 순위에서 200만 원만큼 깎았습니다.</p>
-</div>
-<h3>수리 부위 표시</h3>
-<table class="ctab"><tbody>
-<tr><td><span class="tag z">판넬 수리 없음</span></td><td>바깥 판넬·뼈대 모두 손대지 않음<br><b>가장 좋음</b></td></tr>
-<tr><td><span class="tag ok">볼트 판넬 / 단순 수리</span></td><td>문·본닛·앞 휀더·트렁크처럼 볼트로 붙는 판넬만 교환·판금. 모델3·폴스타2는 점검표 그림에 없어도 특기사항에 판금·손상이 적혀 있으면 여기에 넣음<br><b>괜찮음</b></td></tr>
-<tr><td><span class="tag warn">용접 판넬 수리</span></td><td>뒤 휀더(쿼터)·지붕처럼 용접된 곳을 고침<br><b>값을 깎을 이유</b></td></tr>
-<tr><td><span class="tag warn">뼈대 수리(사고차)</span></td><td>필러·휠하우스·바닥 등 골격을 고침<br><b>피하기</b></td></tr>
-</tbody></table>
-<div class="tabs">
-<button data-t="sw" class="on">수원<small>직접 보러 갈 수 있는 12대</small></button>
-<button data-t="all">전체 추천<small>27대 중 상위 27대</small></button>
-<button data-t="i6">아이오닉6<small>9대</small></button>
-<button data-t="m3">모델3<small>13대</small></button>
-<button data-t="ps">폴스타2<small>5대</small></button>
-</div>
-<div class="ctl">
-<label for="srt">정렬</label>
-<select id="srt"><option value="rk">추천 순</option><option value="on">옵션 많은 순</option><option value="p">싼 순</option><option value="km">주행 짧은 순</option><option value="y">최신 연식 순</option></select>
-<p class="lbl">꼭 있어야 하는 옵션 (무사고 = 성능점검에서 판넬 교환·판금 없음 + 보험 사고 기록 0건)</p>
-<div class="chk" id="opf"><label><input type="checkbox" value="무사고">무사고</label><label><input type="checkbox" value="통풍 시트">통풍 시트</label><label><input type="checkbox" value="열선 시트">열선 시트</label><label><input type="checkbox" value="후측방 경보">후측방 경보</label><label><input type="checkbox" value="360캠">360캠(어라운드뷰)</label><label><input type="checkbox" value="선루프">선루프</label><label><input type="checkbox" value="HUD">HUD</label><label><input type="checkbox" value="메모리 시트">메모리 시트</label><label><input type="checkbox" value="전동 트렁크">전동 트렁크</label><label><input type="checkbox" value="내비">내비</label><label><input type="checkbox" value="차선 유지">차선 유지</label><label><input type="checkbox" value="디지털 사이드미러">디지털 사이드미러</label></div>
-<button id="opclr">옵션 고른 것 모두 풀기</button>
-</div>
-<div class="panel on" id="p-sw"><p class="cnt"></p><div class="list">
- <div class="car" data-rk="1" data-p="2430" data-g="610" data-km="11.4" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">1</span><a href="https://fem.encar.com/cars/detail/43373633" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 1위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,430만 원</div>
-  <div class="ci">2022년식 · 11.4만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>8.6만km 남음</b>, 기간은 2032년 10월까지</div>
-  <div class="swa">수원 · 수원 권선구 아인모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 264만 원</span></div>
-  <div class="gain">5년 동안 <b>610만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.4만km</div>
- </div>
- <div class="car" data-rk="2" data-p="2470" data-g="570" data-km="13.9" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">2</span><a href="https://fem.encar.com/cars/detail/43122577" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 2위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,470만 원</div>
-  <div class="ci">2022년식 · 13.9만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>2.1만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 기록 있음 · 상대 차 피해 76만 원</span></div>
-  <div class="gain">5년 동안 <b>570만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 13.9만km</div>
- </div>
- <div class="car" data-rk="3" data-p="2630" data-g="410" data-km="10.1" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">3</span><a href="https://fem.encar.com/cars/detail/43385958" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 3위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,630만 원</div>
-  <div class="ci">2022년식 · 10.1만km · <b>229마력</b> · <span class="col ot">연금색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>9.9만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div class="swa">수원 · 수원 권선구 슬기로운 딜러생활</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>410만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.3년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 10.1만km</div>
- </div>
- <div class="car" data-rk="4" data-p="2699" data-g="341" data-km="11.6" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">4</span><a href="https://fem.encar.com/cars/detail/42788502" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 4위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,699만 원</div>
-  <div class="ci">2022년식 · 11.6만km · <b>231마력</b> · <span class="col ot">청색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.4만km 남음</b>, 기간은 2030년 7월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)모던카</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>341만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.6만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="5" data-p="2490" data-g="550" data-km="9.9" data-y="2022" data-on="8" data-ops="열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">5</span><a href="https://fem.encar.com/cars/detail/42714295" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 5위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,490만 원</div>
-  <div class="ci">2022년식 · 9.9만km · <b>231마력</b> · <span class="col ot">은회색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>6.1만km 남음</b>, 기간은 2030년 4월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 391만 원</span></div>
-  <div class="gain">5년 동안 <b>550만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.8년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 9.9만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="6" data-p="2550" data-g="490" data-km="12.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">6</span><a href="https://fem.encar.com/cars/detail/42843043" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 6위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,550만 원</div>
-  <div class="ci">2020년식 · 12.1만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>7.1만km 남음</b>, 기간은 2028년 3월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 316만 원</span></div>
-  <div class="gain">5년 동안 <b>490만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒤 휀더 손상, 조수석 뒤 휀더 도장, 배터리 보증 15개월 남음, 주행 12.1만km</div>
- </div>
- <div class="car" data-rk="7" data-p="2690" data-g="350" data-km="7.8" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|360캠|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">7</span><a href="https://fem.encar.com/cars/detail/43101396" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 7위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,690만 원</div>
-  <div class="ci">2022년식 · 7.8만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>8.2만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)유니앤모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 68만 원</span></div>
-  <div class="gain">5년 동안 <b>350만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 360캠, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 7.8만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="8" data-p="2100" data-g="940" data-km="25.9" data-y="2021" data-on="6" data-ops="열선 시트|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">8</span><a href="https://fem.encar.com/cars/detail/43284443" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 8위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,100만 원</div>
-  <div class="ci">2021년식 · 25.9만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 카메이트</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>940만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 사고 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 오른쪽 앞뒤 문 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 25.9만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="9" data-p="2600" data-g="440" data-km="16.6" data-y="2021" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">9</span><a href="https://fem.encar.com/cars/detail/43374619" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 9위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,600만 원</div>
-  <div class="ci">2021년식 · 16.6만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>2.6만km 남음</b>, 기간은 2029년 9월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)우리들모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 230만 원</span></div>
-  <div class="gain">5년 동안 <b>440만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드·트렁크 조정, 주행 16.6만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="10" data-p="2230" data-g="810" data-km="21.8" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">10</span><a href="https://fem.encar.com/cars/detail/42671516" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 10위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,230만 원</div>
-  <div class="ci">2020년식 · 21.8만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 220만 원</span></div>
-  <div class="gain">5년 동안 <b>810만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드 탈부착, 운전석 쿼터 부분 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 21.8만km, 상대 차 피해 523만 원</div>
- </div>
- <div class="car" data-rk="11" data-p="2530" data-g="510" data-km="15.0" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">11</span><a href="https://fem.encar.com/cars/detail/43346950" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 11위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,530만 원</div>
-  <div class="ci">2020년식 · 15.0만km · <b>약 350마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>4.2만km 남음</b>, 기간은 2028년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 탑라인모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 4건 · 내 차 수리 370만 원</span></div>
-  <div class="gain">5년 동안 <b>510만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.9년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒷문·쿼터 부분 판금, 배터리 보증 20개월 남음, 주행 15.0만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="12" data-p="1799" data-g="1241" data-km="22.6" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">12</span><a href="https://fem.encar.com/cars/detail/43278086" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 12위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">1,799만 원</div>
-  <div class="ci">2020년식 · 22.6만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 16만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 해피온카</div>
-  <div><span class="tag warn">뼈대 수리(사고차)</span> <span class="tag mid">사고 3건 · 내 차 수리 357만 원</span></div>
-  <div class="gain">5년 동안 <b>1,241만 원</b> 덜 듦</div>
-  <div class="pb">차값부터 가솔린 차보다 쌈</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 리어 도어(좌)(교환), 트렁크 리드(교환), 쿼터 패널(좌)(교환), 배터리 보증 없음, 주행 22.6만km, 주인 3번째</div>
- </div>
-</div><button class="more"></button></div>
-<div class="panel" id="p-all"><p class="cnt"></p><div class="list">
- <div class="car" data-rk="1" data-p="2059" data-g="981" data-km="16.6" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">1</span><a href="https://fem.encar.com/cars/detail/43101335" target="car">아이오닉6 롱레인지 익스클루시브</a><span class="rec">추천 1위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,059만 원</div>
-  <div class="ci">2022년식 · 16.6만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>3.4만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 132만 원</span></div>
-  <div class="gain">5년 동안 <b>981만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 리어 도어(좌)(판금), 쿼터 패널(좌)(판금), 주행 16.6만km</div>
- </div>
- <div class="car" data-rk="2" data-p="2430" data-g="610" data-km="11.4" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">2</span><a href="https://fem.encar.com/cars/detail/43373633" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 2위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,430만 원</div>
-  <div class="ci">2022년식 · 11.4만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>8.6만km 남음</b>, 기간은 2032년 10월까지</div>
-  <div class="swa">수원 · 수원 권선구 아인모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 264만 원</span></div>
-  <div class="gain">5년 동안 <b>610만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.4만km</div>
- </div>
- <div class="car" data-rk="3" data-p="2540" data-g="500" data-km="10.2" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|선루프|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">3</span><a href="https://fem.encar.com/cars/detail/43318083" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 3위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,540만 원</div>
-  <div class="ci">2022년식 · 10.2만km · <b>229마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>9.8만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 105만 원</span></div>
-  <div class="gain">5년 동안 <b>500만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 선루프, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 10.2만km</div>
- </div>
- <div class="car" data-rk="4" data-p="2550" data-g="490" data-km="14.2" data-y="2022" data-on="11" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|선루프|HUD|메모리 시트|전동 트렁크|내비|차선 유지|디지털 사이드미러">
-  <div class="cn"><span class="rk">4</span><a href="https://fem.encar.com/cars/detail/43246174" target="car">아이오닉6 롱레인지 프레스티지</a><span class="rec">추천 4위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,550만 원</div>
-  <div class="ci">2022년식 · 14.2만km · <b>229마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>5.8만km 남음</b>, 기간은 2032년 9월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 1</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 1건 · 내 차 수리 105만 원</span></div>
-  <div class="gain">5년 동안 <b>490만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 11개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, 선루프, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지, 디지털 사이드미러</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 디지털 사이드미러, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 14.2만km, 상대 차 피해 597만 원</div>
- </div>
- <div class="car" data-rk="5" data-p="2470" data-g="570" data-km="13.9" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">5</span><a href="https://fem.encar.com/cars/detail/43122577" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 5위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,470만 원</div>
-  <div class="ci">2022년식 · 13.9만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>2.1만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 기록 있음 · 상대 차 피해 76만 원</span></div>
-  <div class="gain">5년 동안 <b>570만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 13.9만km</div>
- </div>
- <div class="car" data-rk="6" data-p="2630" data-g="410" data-km="10.1" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">6</span><a href="https://fem.encar.com/cars/detail/43385958" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 6위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,630만 원</div>
-  <div class="ci">2022년식 · 10.1만km · <b>229마력</b> · <span class="col ot">연금색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>9.9만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div class="swa">수원 · 수원 권선구 슬기로운 딜러생활</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>410만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.3년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 10.1만km</div>
- </div>
- <div class="car" data-rk="7" data-p="2680" data-g="360" data-km="8.7" data-y="2022" data-on="7" data-ops="통풍 시트|열선 시트|후측방 경보|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">7</span><a href="https://fem.encar.com/cars/detail/42594668" target="car">아이오닉6 롱레인지 익스클루시브</a><span class="rec">추천 7위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,680만 원</div>
-  <div class="ci">2022년식 · 8.7만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>11.3만km 남음</b>, 기간은 2032년 9월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>360만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 통풍 시트, 열선 시트, 후측방 경보, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 첫 주인, 옵션 많음</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 8.7만km</div>
- </div>
- <div class="car" data-rk="8" data-p="2650" data-g="390" data-km="12.0" data-y="2022" data-on="8" data-ops="열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">8</span><a href="https://fem.encar.com/cars/detail/42763313" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 8위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,650만 원</div>
-  <div class="ci">2022년식 · 12.0만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.0만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>390만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 12.0만km</div>
- </div>
- <div class="car" data-rk="9" data-p="2699" data-g="341" data-km="11.6" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">9</span><a href="https://fem.encar.com/cars/detail/42788502" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 9위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,699만 원</div>
-  <div class="ci">2022년식 · 11.6만km · <b>231마력</b> · <span class="col ot">청색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.4만km 남음</b>, 기간은 2030년 7월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)모던카</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>341만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.6만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="10" data-p="2490" data-g="550" data-km="9.9" data-y="2022" data-on="8" data-ops="열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">10</span><a href="https://fem.encar.com/cars/detail/42714295" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 10위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,490만 원</div>
-  <div class="ci">2022년식 · 9.9만km · <b>231마력</b> · <span class="col ot">은회색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>6.1만km 남음</b>, 기간은 2030년 4월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 391만 원</span></div>
-  <div class="gain">5년 동안 <b>550만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.8년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 9.9만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="11" data-p="2699" data-g="341" data-km="13.7" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">11</span><a href="https://fem.encar.com/cars/detail/43374376" target="car">아이오닉6 롱레인지 프레스티지</a><span class="rec">추천 11위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,699만 원</div>
-  <div class="ci">2022년식 · 13.7만km · <b>229마력</b> · <span class="col ot">회색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>6.3만km 남음</b>, 기간은 2032년 10월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 1 · 판금 1</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 1건 · 내 차 수리 55만 원</span></div>
-  <div class="gain">5년 동안 <b>341만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 13.7만km</div>
- </div>
- <div class="car" data-rk="12" data-p="2380" data-g="660" data-km="18.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">12</span><a href="https://fem.encar.com/cars/detail/43190613" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 12위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,380만 원</div>
-  <div class="ci">2020년식 · 18.1만km · <b>약 350마력</b> · <span class="col ot">쥐색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>1.1만km 남음</b>, 기간은 2028년 9월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 209만 원</span></div>
-  <div class="gain">5년 동안 <b>660만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.3년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 배터리 보증 21개월 남음, 주행 18.1만km</div>
- </div>
- <div class="car" data-rk="13" data-p="2650" data-g="390" data-km="12.3" data-y="2023" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">13</span><a href="https://fem.encar.com/cars/detail/43027419" target="car">아이오닉6 롱레인지 AWD 프레스티지</a><span class="rec">추천 13위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,650만 원</div>
-  <div class="ci">2023년식 · 12.3만km · <b>325마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>7.7만km 남음</b>, 기간은 2033년 6월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 2</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 2건 · 내 차 수리 398만 원</span></div>
-  <div class="gain">5년 동안 <b>390만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 12.3만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="14" data-p="2690" data-g="350" data-km="15.7" data-y="2021" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">14</span><a href="https://fem.encar.com/cars/detail/43314573" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 14위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,690만 원</div>
-  <div class="ci">2021년식 · 15.7만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>3.5만km 남음</b>, 기간은 2029년 11월까지</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 104만 원</span></div>
-  <div class="gain">5년 동안 <b>350만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 오른쪽 뒷문·뒤 휀더 부분 판금·도장, 주행 15.7만km</div>
- </div>
- <div class="car" data-rk="15" data-p="2190" data-g="850" data-km="11.4" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">15</span><a href="https://fem.encar.com/cars/detail/43390271" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 15위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,190만 원</div>
-  <div class="ci">2020년식 · 11.4만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.6만km 남음</b>, 기간은 2028년 11월까지</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 1건 · 내 차 수리 371만 원</span></div>
-  <div class="gain">5년 동안 <b>850만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 트렁크 리드(교환), 쿼터 패널(좌)(판금), 사이드실 패널(우)(판금), 배터리 보증 23개월 남음, 주행 11.4만km, 주인 6번째</div>
- </div>
- <div class="car" data-rk="16" data-p="2290" data-g="750" data-km="17.3" data-y="2019" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">16</span><a href="https://fem.encar.com/cars/detail/43337510" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 16위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,290만 원</div>
-  <div class="ci">2019년식 · 17.3만km · <b>약 350마력</b> · <span class="col ot">빨간색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>1.9만km 남음</b>, 기간은 2027년 11월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 1건 · 내 차 수리 231만 원</span></div>
-  <div class="gain">5년 동안 <b>750만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 쿼터 패널(좌)(판금), 배터리 보증 11개월 남음, 주행 17.3만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="17" data-p="2550" data-g="490" data-km="12.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">17</span><a href="https://fem.encar.com/cars/detail/42843043" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 17위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,550만 원</div>
-  <div class="ci">2020년식 · 12.1만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>7.1만km 남음</b>, 기간은 2028년 3월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 316만 원</span></div>
-  <div class="gain">5년 동안 <b>490만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒤 휀더 손상, 조수석 뒤 휀더 도장, 배터리 보증 15개월 남음, 주행 12.1만km</div>
- </div>
- <div class="car" data-rk="18" data-p="2690" data-g="350" data-km="7.8" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|360캠|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">18</span><a href="https://fem.encar.com/cars/detail/43101396" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 18위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,690만 원</div>
-  <div class="ci">2022년식 · 7.8만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>8.2만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)유니앤모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 68만 원</span></div>
-  <div class="gain">5년 동안 <b>350만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 360캠, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 7.8만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="19" data-p="2100" data-g="940" data-km="25.9" data-y="2021" data-on="6" data-ops="열선 시트|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">19</span><a href="https://fem.encar.com/cars/detail/43284443" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 19위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,100만 원</div>
-  <div class="ci">2021년식 · 25.9만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 카메이트</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>940만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 사고 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 오른쪽 앞뒤 문 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 25.9만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="20" data-p="2390" data-g="650" data-km="10.4" data-y="2019" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">20</span><a href="https://fem.encar.com/cars/detail/43369660" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 20위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,390만 원</div>
-  <div class="ci">2019년식 · 10.4만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>5.6만km 남음</b>, 기간은 2027년 9월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 366만 원</span></div>
-  <div class="gain">5년 동안 <b>650만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 조수석 사이드실 부분 판금, 수리 부위: 쿼터 패널(우)(판금), 배터리 보증 9개월 남음, 주행 10.4만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="21" data-p="2600" data-g="440" data-km="16.6" data-y="2021" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">21</span><a href="https://fem.encar.com/cars/detail/43374619" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 21위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,600만 원</div>
-  <div class="ci">2021년식 · 16.6만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>2.6만km 남음</b>, 기간은 2029년 9월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)우리들모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 230만 원</span></div>
-  <div class="gain">5년 동안 <b>440만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드·트렁크 조정, 주행 16.6만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="22" data-p="2230" data-g="810" data-km="21.8" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">22</span><a href="https://fem.encar.com/cars/detail/42671516" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 22위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,230만 원</div>
-  <div class="ci">2020년식 · 21.8만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 220만 원</span></div>
-  <div class="gain">5년 동안 <b>810만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드 탈부착, 운전석 쿼터 부분 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 21.8만km, 상대 차 피해 523만 원</div>
- </div>
- <div class="car" data-rk="23" data-p="2670" data-g="370" data-km="13.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">23</span><a href="https://fem.encar.com/cars/detail/43383078" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 23위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,670만 원</div>
-  <div class="ci">2020년식 · 13.1만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>6.1만km 남음</b>, 기간은 2028년 1월까지</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag ok">볼트 판넬 교환 2</span> <span class="tag mid">사고 1건 · 내 차 수리 399만 원</span></div>
-  <div class="gain">5년 동안 <b>370만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 배터리 보증 13개월 남음, 주행 13.1만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="24" data-p="2530" data-g="510" data-km="15.0" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">24</span><a href="https://fem.encar.com/cars/detail/43346950" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 24위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,530만 원</div>
-  <div class="ci">2020년식 · 15.0만km · <b>약 350마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>4.2만km 남음</b>, 기간은 2028년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 탑라인모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 4건 · 내 차 수리 370만 원</span></div>
-  <div class="gain">5년 동안 <b>510만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.9년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒷문·쿼터 부분 판금, 배터리 보증 20개월 남음, 주행 15.0만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="25" data-p="1799" data-g="1241" data-km="22.6" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">25</span><a href="https://fem.encar.com/cars/detail/43278086" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 25위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">1,799만 원</div>
-  <div class="ci">2020년식 · 22.6만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 16만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 해피온카</div>
-  <div><span class="tag warn">뼈대 수리(사고차)</span> <span class="tag mid">사고 3건 · 내 차 수리 357만 원</span></div>
-  <div class="gain">5년 동안 <b>1,241만 원</b> 덜 듦</div>
-  <div class="pb">차값부터 가솔린 차보다 쌈</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 리어 도어(좌)(교환), 트렁크 리드(교환), 쿼터 패널(좌)(교환), 배터리 보증 없음, 주행 22.6만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="26" data-p="2520" data-g="520" data-km="12.3" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">26</span><a href="https://fem.encar.com/cars/detail/42782014" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 26위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,520만 원</div>
-  <div class="ci">2020년식 · 12.3만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>6.9만km 남음</b>, 기간은 2028년 8월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 391만 원</span></div>
-  <div class="gain">5년 동안 <b>520만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.9년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 도어 탈부착, 수리 부위: 쿼터 패널(우)(판금), 배터리 보증 20개월 남음, 주행 12.3만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="27" data-p="2680" data-g="360" data-km="7.1" data-y="2023" data-on="10" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지|디지털 사이드미러">
-  <div class="cn"><span class="rk">27</span><a href="https://fem.encar.com/cars/detail/43312748" target="car">아이오닉6 롱레인지 AWD 프레스티지</a><span class="rec">추천 27위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,680만 원</div>
-  <div class="ci">2023년식 · 7.1만km · <b>325마력</b> · <span class="col ot">회색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>12.9만km 남음</b>, 기간은 2033년 4월까지</div>
-  <div><span class="tag warn">뼈대 수리(사고차)</span> <span class="tag mid">사고 2건 · 내 차 수리 371만 원</span></div>
-  <div class="gain">5년 동안 <b>360만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 10개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지, 디지털 사이드미러</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 디지털 사이드미러, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 7.1만km, 주인 5번째</div>
- </div>
-</div><button class="more"></button></div>
-<div class="panel" id="p-i6"><p class="cnt"></p><div class="list">
- <div class="car" data-rk="1" data-p="2059" data-g="981" data-km="16.6" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">1</span><a href="https://fem.encar.com/cars/detail/43101335" target="car">아이오닉6 롱레인지 익스클루시브</a><span class="rec">추천 1위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,059만 원</div>
-  <div class="ci">2022년식 · 16.6만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>3.4만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 132만 원</span></div>
-  <div class="gain">5년 동안 <b>981만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 리어 도어(좌)(판금), 쿼터 패널(좌)(판금), 주행 16.6만km</div>
- </div>
- <div class="car" data-rk="2" data-p="2430" data-g="610" data-km="11.4" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">2</span><a href="https://fem.encar.com/cars/detail/43373633" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 2위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,430만 원</div>
-  <div class="ci">2022년식 · 11.4만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>8.6만km 남음</b>, 기간은 2032년 10월까지</div>
-  <div class="swa">수원 · 수원 권선구 아인모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 264만 원</span></div>
-  <div class="gain">5년 동안 <b>610만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.4만km</div>
- </div>
- <div class="car" data-rk="3" data-p="2540" data-g="500" data-km="10.2" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|선루프|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">3</span><a href="https://fem.encar.com/cars/detail/43318083" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 3위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,540만 원</div>
-  <div class="ci">2022년식 · 10.2만km · <b>229마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>9.8만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 105만 원</span></div>
-  <div class="gain">5년 동안 <b>500만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 선루프, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 10.2만km</div>
- </div>
- <div class="car" data-rk="4" data-p="2550" data-g="490" data-km="14.2" data-y="2022" data-on="11" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|선루프|HUD|메모리 시트|전동 트렁크|내비|차선 유지|디지털 사이드미러">
-  <div class="cn"><span class="rk">4</span><a href="https://fem.encar.com/cars/detail/43246174" target="car">아이오닉6 롱레인지 프레스티지</a><span class="rec">추천 4위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,550만 원</div>
-  <div class="ci">2022년식 · 14.2만km · <b>229마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>5.8만km 남음</b>, 기간은 2032년 9월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 1</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 1건 · 내 차 수리 105만 원</span></div>
-  <div class="gain">5년 동안 <b>490만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 11개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, 선루프, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지, 디지털 사이드미러</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 디지털 사이드미러, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 14.2만km, 상대 차 피해 597만 원</div>
- </div>
- <div class="car" data-rk="5" data-p="2630" data-g="410" data-km="10.1" data-y="2022" data-on="8" data-ops="통풍 시트|열선 시트|후측방 경보|HUD|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">5</span><a href="https://fem.encar.com/cars/detail/43385958" target="car">아이오닉6 롱레인지 익스클루시브 플러스</a><span class="rec">추천 5위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,630만 원</div>
-  <div class="ci">2022년식 · 10.1만km · <b>229마력</b> · <span class="col ot">연금색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>9.9만km 남음</b>, 기간은 2032년 11월까지</div>
-  <div class="swa">수원 · 수원 권선구 슬기로운 딜러생활</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>410만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.3년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 통풍 시트, 열선 시트, 후측방 경보, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 10.1만km</div>
- </div>
- <div class="car" data-rk="6" data-p="2680" data-g="360" data-km="8.7" data-y="2022" data-on="7" data-ops="통풍 시트|열선 시트|후측방 경보|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">6</span><a href="https://fem.encar.com/cars/detail/42594668" target="car">아이오닉6 롱레인지 익스클루시브</a><span class="rec">추천 6위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,680만 원</div>
-  <div class="ci">2022년식 · 8.7만km · <b>229마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>11.3만km 남음</b>, 기간은 2032년 9월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>360만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 통풍 시트, 열선 시트, 후측방 경보, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 첫 주인, 옵션 많음</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 8.7만km</div>
- </div>
- <div class="car" data-rk="7" data-p="2699" data-g="341" data-km="13.7" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">7</span><a href="https://fem.encar.com/cars/detail/43374376" target="car">아이오닉6 롱레인지 프레스티지</a><span class="rec">추천 7위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,699만 원</div>
-  <div class="ci">2022년식 · 13.7만km · <b>229마력</b> · <span class="col ot">회색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>6.3만km 남음</b>, 기간은 2032년 10월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 1 · 판금 1</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 1건 · 내 차 수리 55만 원</span></div>
-  <div class="gain">5년 동안 <b>341만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 13.7만km</div>
- </div>
- <div class="car" data-rk="8" data-p="2650" data-g="390" data-km="12.3" data-y="2023" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">8</span><a href="https://fem.encar.com/cars/detail/43027419" target="car">아이오닉6 롱레인지 AWD 프레스티지</a><span class="rec">추천 8위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,650만 원</div>
-  <div class="ci">2023년식 · 12.3만km · <b>325마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>7.7만km 남음</b>, 기간은 2033년 6월까지</div>
-  <div><span class="tag ok">볼트 판넬 교환 2</span> <span class="tag z">엔카진단 뼈대 정상</span> <span class="tag mid">사고 2건 · 내 차 수리 398만 원</span></div>
-  <div class="gain">5년 동안 <b>390만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 12.3만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="9" data-p="2680" data-g="360" data-km="7.1" data-y="2023" data-on="10" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|HUD|메모리 시트|전동 트렁크|내비|차선 유지|디지털 사이드미러">
-  <div class="cn"><span class="rk">9</span><a href="https://fem.encar.com/cars/detail/43312748" target="car">아이오닉6 롱레인지 AWD 프레스티지</a><span class="rec">추천 9위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,680만 원</div>
-  <div class="ci">2023년식 · 7.1만km · <b>325마력</b> · <span class="col ot">회색</span></div>
-  <div class="wr">배터리 보증 20만km 중 <b>12.9만km 남음</b>, 기간은 2033년 4월까지</div>
-  <div><span class="tag warn">뼈대 수리(사고차)</span> <span class="tag mid">사고 2건 · 내 차 수리 371만 원</span></div>
-  <div class="gain">5년 동안 <b>360만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 10개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, HUD, 메모리 시트, 전동 트렁크, 내비, 차선 유지, 디지털 사이드미러</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 디지털 사이드미러, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 7.1만km, 주인 5번째</div>
- </div>
-</div><button class="more"></button></div>
-<div class="panel" id="p-m3"><p class="cnt"></p><div class="list">
- <div class="car" data-rk="1" data-p="2380" data-g="660" data-km="18.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">1</span><a href="https://fem.encar.com/cars/detail/43190613" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 1위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,380만 원</div>
-  <div class="ci">2020년식 · 18.1만km · <b>약 350마력</b> · <span class="col ot">쥐색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>1.1만km 남음</b>, 기간은 2028년 9월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 209만 원</span></div>
-  <div class="gain">5년 동안 <b>660만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.3년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 배터리 보증 21개월 남음, 주행 18.1만km</div>
- </div>
- <div class="car" data-rk="2" data-p="2690" data-g="350" data-km="15.7" data-y="2021" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">2</span><a href="https://fem.encar.com/cars/detail/43314573" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 2위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,690만 원</div>
-  <div class="ci">2021년식 · 15.7만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>3.5만km 남음</b>, 기간은 2029년 11월까지</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 104만 원</span></div>
-  <div class="gain">5년 동안 <b>350만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 오른쪽 뒷문·뒤 휀더 부분 판금·도장, 주행 15.7만km</div>
- </div>
- <div class="car" data-rk="3" data-p="2190" data-g="850" data-km="11.4" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">3</span><a href="https://fem.encar.com/cars/detail/43390271" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 3위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,190만 원</div>
-  <div class="ci">2020년식 · 11.4만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.6만km 남음</b>, 기간은 2028년 11월까지</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 1건 · 내 차 수리 371만 원</span></div>
-  <div class="gain">5년 동안 <b>850만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 트렁크 리드(교환), 쿼터 패널(좌)(판금), 사이드실 패널(우)(판금), 배터리 보증 23개월 남음, 주행 11.4만km, 주인 6번째</div>
- </div>
- <div class="car" data-rk="4" data-p="2290" data-g="750" data-km="17.3" data-y="2019" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">4</span><a href="https://fem.encar.com/cars/detail/43337510" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 4위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,290만 원</div>
-  <div class="ci">2019년식 · 17.3만km · <b>약 350마력</b> · <span class="col ot">빨간색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>1.9만km 남음</b>, 기간은 2027년 11월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 1건 · 내 차 수리 231만 원</span></div>
-  <div class="gain">5년 동안 <b>750만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 쿼터 패널(좌)(판금), 배터리 보증 11개월 남음, 주행 17.3만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="5" data-p="2550" data-g="490" data-km="12.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">5</span><a href="https://fem.encar.com/cars/detail/42843043" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 5위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,550만 원</div>
-  <div class="ci">2020년식 · 12.1만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>7.1만km 남음</b>, 기간은 2028년 3월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 316만 원</span></div>
-  <div class="gain">5년 동안 <b>490만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.0년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒤 휀더 손상, 조수석 뒤 휀더 도장, 배터리 보증 15개월 남음, 주행 12.1만km</div>
- </div>
- <div class="car" data-rk="6" data-p="2100" data-g="940" data-km="25.9" data-y="2021" data-on="6" data-ops="열선 시트|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">6</span><a href="https://fem.encar.com/cars/detail/43284443" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 6위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,100만 원</div>
-  <div class="ci">2021년식 · 25.9만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 카메이트</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>940만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 사고 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 오른쪽 앞뒤 문 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 25.9만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="7" data-p="2390" data-g="650" data-km="10.4" data-y="2019" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">7</span><a href="https://fem.encar.com/cars/detail/43369660" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 7위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,390만 원</div>
-  <div class="ci">2019년식 · 10.4만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>5.6만km 남음</b>, 기간은 2027년 9월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 366만 원</span></div>
-  <div class="gain">5년 동안 <b>650만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 조수석 사이드실 부분 판금, 수리 부위: 쿼터 패널(우)(판금), 배터리 보증 9개월 남음, 주행 10.4만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="8" data-p="2600" data-g="440" data-km="16.6" data-y="2021" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">8</span><a href="https://fem.encar.com/cars/detail/43374619" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 8위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,600만 원</div>
-  <div class="ci">2021년식 · 16.6만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>2.6만km 남음</b>, 기간은 2029년 9월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)우리들모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 2건 · 내 차 수리 230만 원</span></div>
-  <div class="gain">5년 동안 <b>440만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.2년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드·트렁크 조정, 주행 16.6만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="9" data-p="2230" data-g="810" data-km="21.8" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">9</span><a href="https://fem.encar.com/cars/detail/42671516" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 9위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,230만 원</div>
-  <div class="ci">2020년식 · 21.8만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 19.2만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 2건 · 내 차 수리 220만 원</span></div>
-  <div class="gain">5년 동안 <b>810만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 1.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 후드 탈부착, 운전석 쿼터 부분 손상, 주행 20만km 넘어 보증 제외, 배터리 보증 없음, 주행 21.8만km, 상대 차 피해 523만 원</div>
- </div>
- <div class="car" data-rk="10" data-p="2670" data-g="370" data-km="13.1" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">10</span><a href="https://fem.encar.com/cars/detail/43383078" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 10위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,670만 원</div>
-  <div class="ci">2020년식 · 13.1만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>6.1만km 남음</b>, 기간은 2028년 1월까지</div>
-  <div><span class="tag nw">12월 24일 새 매물</span> <span class="tag ok">볼트 판넬 교환 2</span> <span class="tag mid">사고 1건 · 내 차 수리 399만 원</span></div>
-  <div class="gain">5년 동안 <b>370만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.5년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 배터리 보증 13개월 남음, 주행 13.1만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="11" data-p="2530" data-g="510" data-km="15.0" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">11</span><a href="https://fem.encar.com/cars/detail/43346950" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 11위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,530만 원</div>
-  <div class="ci">2020년식 · 15.0만km · <b>약 350마력</b> · <span class="col bk">검정</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>4.2만km 남음</b>, 기간은 2028년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 탑라인모터스</div>
-  <div><span class="tag ok">단순 수리(바깥 판넬)</span> <span class="tag mid">사고 4건 · 내 차 수리 370만 원</span></div>
-  <div class="gain">5년 동안 <b>510만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.9년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 운전석 뒷문·쿼터 부분 판금, 배터리 보증 20개월 남음, 주행 15.0만km, 주인 5번째</div>
- </div>
- <div class="car" data-rk="12" data-p="1799" data-g="1241" data-km="22.6" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">12</span><a href="https://fem.encar.com/cars/detail/43278086" target="car">모델3 스탠다드 레인지 플러스 RWD</a><span class="rec">추천 12위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">1,799만 원</div>
-  <div class="ci">2020년식 · 22.6만km · <b>약 280마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr"><span class="wx">배터리 보증 끝남</span> (8년 16만km 중 거리 지남)</div>
-  <div class="swa">수원 · 수원 권선구 해피온카</div>
-  <div><span class="tag warn">뼈대 수리(사고차)</span> <span class="tag mid">사고 3건 · 내 차 수리 357만 원</span></div>
-  <div class="gain">5년 동안 <b>1,241만 원</b> 덜 듦</div>
-  <div class="pb">차값부터 가솔린 차보다 쌈</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> -</div>
-  <div class="pc"><span class="lb bad">주의</span> 수리 부위: 리어 도어(좌)(교환), 트렁크 리드(교환), 쿼터 패널(좌)(교환), 배터리 보증 없음, 주행 22.6만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="13" data-p="2520" data-g="520" data-km="12.3" data-y="2020" data-on="6" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|내비|차선 유지">
-  <div class="cn"><span class="rk">13</span><a href="https://fem.encar.com/cars/detail/42782014" target="car">모델3 롱 레인지 AWD</a><span class="rec">추천 13위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,520만 원</div>
-  <div class="ci">2020년식 · 12.3만km · <b>약 350마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 19.2만km 중 <b>6.9만km 남음</b>, 기간은 2028년 8월까지</div>
-  <div><span class="tag warn">용접 판넬 수리</span> <span class="tag mid">사고 2건 · 내 차 수리 391만 원</span></div>
-  <div class="gain">5년 동안 <b>520만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.9년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 6개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 특기사항: 도어 탈부착, 수리 부위: 쿼터 패널(우)(판금), 배터리 보증 20개월 남음, 주행 12.3만km, 주인 5번째</div>
- </div>
-</div><button class="more"></button></div>
-<div class="panel" id="p-ps"><p class="cnt"></p><div class="list">
- <div class="car" data-rk="1" data-p="2470" data-g="570" data-km="13.9" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">1</span><a href="https://fem.encar.com/cars/detail/43122577" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 1위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,470만 원</div>
-  <div class="ci">2022년식 · 13.9만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>2.1만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 벧엘자동차</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 기록 있음 · 상대 차 피해 76만 원</span></div>
-  <div class="gain">5년 동안 <b>570만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.7년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 첫 주인, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 13.9만km</div>
- </div>
- <div class="car" data-rk="2" data-p="2650" data-g="390" data-km="12.0" data-y="2022" data-on="8" data-ops="열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">2</span><a href="https://fem.encar.com/cars/detail/42763313" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 2위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,650만 원</div>
-  <div class="ci">2022년식 · 12.0만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.0만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>390만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.4년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 12.0만km</div>
- </div>
- <div class="car" data-rk="3" data-p="2699" data-g="341" data-km="11.6" data-y="2022" data-on="9" data-ops="통풍 시트|열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지|무사고">
-  <div class="cn"><span class="rk">3</span><a href="https://fem.encar.com/cars/detail/42788502" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 3위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,699만 원</div>
-  <div class="ci">2022년식 · 11.6만km · <b>231마력</b> · <span class="col ot">청색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>4.4만km 남음</b>, 기간은 2030년 7월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)모던카</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag z">사고 기록 없음</span></div>
-  <div class="gain">5년 동안 <b>341만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 9개</span> 통풍 시트, 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 사고 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 11.6만km, 주인 3번째</div>
- </div>
- <div class="car" data-rk="4" data-p="2490" data-g="550" data-km="9.9" data-y="2022" data-on="8" data-ops="열선 시트|후측방 경보|360캠|선루프|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">4</span><a href="https://fem.encar.com/cars/detail/42714295" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 4위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,490만 원</div>
-  <div class="ci">2022년식 · 9.9만km · <b>231마력</b> · <span class="col ot">은회색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>6.1만km 남음</b>, 기간은 2030년 4월까지</div>
-  <div class="swa">수원 · 수원 권선구 비전모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 391만 원</span></div>
-  <div class="gain">5년 동안 <b>550만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 2.8년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 8개</span> 열선 시트, 후측방 경보, 360캠, 선루프, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 9.9만km, 주인 4번째</div>
- </div>
- <div class="car" data-rk="5" data-p="2690" data-g="350" data-km="7.8" data-y="2022" data-on="7" data-ops="열선 시트|후측방 경보|360캠|메모리 시트|전동 트렁크|내비|차선 유지">
-  <div class="cn"><span class="rk">5</span><a href="https://fem.encar.com/cars/detail/43101396" target="car">폴스타2 롱레인지 싱글모터</a><span class="rec">추천 5위</span></div>
-  <div class="src en">엔카</div>
-  <div class="cp">2,690만 원</div>
-  <div class="ci">2022년식 · 7.8만km · <b>231마력</b> · <span class="col wh">흰색</span></div>
-  <div class="wr">배터리 보증 16만km 중 <b>8.2만km 남음</b>, 기간은 2030년 8월까지</div>
-  <div class="swa">수원 · 수원 권선구 (주)유니앤모터스</div>
-  <div><span class="tag z">판넬 수리 없음</span> <span class="tag mid">사고 1건 · 내 차 수리 68만 원</span></div>
-  <div class="gain">5년 동안 <b>350만 원</b> 덜 듦</div>
-  <div class="pb">차값 차이를 기름값으로 3.6년 만에 되찾음</div>
-  <div class="pc"><span class="lb opt">옵션 7개</span> 열선 시트, 후측방 경보, 360캠, 메모리 시트, 전동 트렁크, 내비, 차선 유지</div>
-  <div class="pc"><span class="lb good">좋은 점</span> 판넬 수리 없음, 옵션 많음, 롱레인지</div>
-  <div class="pc"><span class="lb bad">주의</span> 주행 7.8만km, 주인 5번째</div>
- </div>
-</div><button class="more"></button></div>
-
-<h2>4. 할부로 살 때</h2>
+</section>
+<section class="wrap read" id="loan-s"><h2>할부로 살 때</h2>
 <p>할부는 금융회사가 차값을 매매상사에 먼저 내주고, 내가 매달 나눠 갚는 방식입니다. 대출금만큼 차에 저당이 잡히고, 다 갚은 뒤 말소하면 풀립니다.</p>
 <h3>돈 빌리는 곳</h3>
 <table>
@@ -1098,7 +248,7 @@ h3{font-size:20px;margin:26px 0 10px}
 <li>다음 달부터 매달 갚습니다. 다 갚으면 저당 말소를 신청합니다.</li>
 </ol>
 <h3>현금 1,800만 원이면 얼마짜리까지 사야 이득인가</h3>
-<p>1,800만 원으로 가솔린차나 하이브리드를 현금으로 사는 경우와, 1,800만 원을 먼저 내고 나머지를 빌려 전기 세단을 사는 경우를 5년 동안 견줬습니다.</p>
+<p>1,800만 원으로 가솔린차나 하이브리드를 현금으로 사는 경우와, 1,800만 원을 먼저 내고 나머지를 빌려 전기차를 사는 경우를 5년 동안 견줬습니다.</p>
 <div class="box">
 <p><b>가솔린차보다는 2,800만 원대 초반까지 이득</b>입니다. <b>하이브리드보다도 이득이려면 2,400~2,500만 원 안쪽</b>을 고릅니다.</p>
 </div>
@@ -1126,12 +276,12 @@ h3{font-size:20px;margin:26px 0 10px}
 <h3>할부 기간</h3>
 <ul class="pts">
 <li>중고차 할부는 <b>36~60개월이 가장 흔하고</b>, 캐피탈은 72개월까지 해 줍니다. 60개월은 흔하지만 최대에 가까운 기간입니다.</li>
-<li>은행은 <b>차 나이 + 대출 기간</b>에 제한을 두기도 합니다. 2022~2023년식 아이오닉6·폴스타2는 60개월이 대개 되지만, 2019~2021년식 모델3는 기간이 짧게 나올 수 있습니다.</li>
+<li>은행은 <b>차 나이 + 대출 기간</b>에 제한을 두기도 합니다. 2021~2023년식 국산 전기차는 60개월이 대개 되지만, 2019~2020년식 모델3는 짧게 나올 수 있습니다.</li>
 <li>기간이 길수록 매달 내는 돈은 줄지만 이자는 늘어납니다. 대출 800만 원, 5.5%면 <b>36개월은 이자 약 70만 원, 60개월은 약 117만 원</b>입니다.</li>
 <li>800만 원을 빌릴 때 매달 19~24만 원을 낼 수 있으면 <b>36~48개월</b>로 잡고, 여유가 생기면 일찍 갚습니다(중도상환수수료 확인).</li>
 </ul>
 <h3>할부 계산기</h3>
-<div class="ctl" id="loan">
+<div id="loan">
 <label for="ln-p">차값 (만 원)</label><input id="ln-p" type="number" inputmode="numeric" value="2550" step="10">
 <label for="ln-d">먼저 내는 돈 (만 원)</label><input id="ln-d" type="number" inputmode="numeric" value="1800" step="100">
 <label for="ln-r">금리 (1년, %)</label><input id="ln-r" type="number" inputmode="decimal" value="5.5" step="0.5">
@@ -1146,8 +296,8 @@ h3{font-size:20px;margin:26px 0 10px}
 <li>롱레인지가 1년 8,000km에서 5년 동안 덜 드는 돈은 약 490만 원입니다. <b>전액을 6%로 5년 할부하면 이자가 약 410만 원</b>이라 그 이득이 거의 사라집니다. 먼저 내는 돈을 늘리고 기간을 짧게 잡을수록 좋습니다.</li>
 </ul>
 
-
-<details><summary>보험 사고 기록 보는 법</summary><ul>
+</section>
+<section class="wrap" id="help"><h2>보는 법과 기준</h2><div class="dg"><details><summary>보험 사고 기록 보는 법</summary><ul>
 <li><b>보험으로 고친 사고만 나옵니다.</b> 자기 돈으로 고친 수리는 기록에 없어서, "사고 없음"이 곧 무사고라는 뜻은 아닙니다.</li>
 <li><b>금액보다 고친 곳이 중요합니다.</b> 범퍼·문짝만 바꿔도 100만~200만 원이 나옵니다. 차 뼈대(프레임)를 고쳤는지는 성능점검기록부에서 확인합니다.</li>
 <li><b>사고 여러 건</b>은 건마다 금액이 작아도 사고입니다. 한 번에 수백만 원인 사고는 더 조심합니다.</li>
@@ -1156,9 +306,9 @@ h3{font-size:20px;margin:26px 0 10px}
 <li>보험 기록과 성능점검기록부를 같이 보고, 가능하면 정비소에서 하부와 배터리를 점검받습니다.</li>
 </ul></details>
 <details><summary>옵션 설명</summary><ul>
-<li><b>긴급 제동</b>(아이오닉6는 전 트림 기본) (있으면 매우 좋음): 앞차나 사람과 부딪힐 것 같으면 차가 스스로 브레이크를 밟습니다. 사고를 막거나 줄여 주는 가장 중요한 안전 장치입니다.</li>
+<li><b>긴급 제동</b>(있으면 매우 좋음): 앞차나 사람과 부딪힐 것 같으면 차가 스스로 브레이크를 밟습니다. 사고를 막거나 줄여 주는 가장 중요한 안전 장치입니다.</li>
 <li><b>후측방 경보</b> (있으면 매우 좋음): 옆 차선 뒤쪽, 거울에 안 보이는 곳에 차가 있으면 사이드미러에 불이 들어오고 경고음이 납니다. 차선을 바꿀 때 큰 도움이 됩니다. 주차장에서 뒤로 뺄 때 옆에서 오는 차도 알려 주는 차가 많습니다.</li>
-<li><b>차선 유지</b> (있으면 좋음): 깜빡이 없이 차선을 벗어나려 하면 운전대를 살짝 돌려 차선 안으로 돌려놓습니다. 고속도로 장거리 운전 때 피로를 줄여 줍니다.</li>
+<li><b>차선 이탈 경보</b> (있으면 좋음): 깜빡이 없이 차선을 벗어나려 하면 알려 줍니다. 차종에 따라 운전대를 살짝 돌려 주기도 합니다.</li>
 <li><b>360캠</b> (있으면 좋음): 차 위에서 내려다본 것처럼 차 주변을 화면에 보여 줍니다. 좁은 주차장이나 골목에서 긁힘을 막아 줍니다.</li>
 <li><b>통풍 시트</b> (있으면 좋음): 의자에서 바람이 나와 여름에 등과 엉덩이에 땀이 덜 찹니다. 한번 써 보면 없이는 아쉬운 옵션입니다.</li>
 <li><b>내비</b> (보통): 차 화면에 길 안내가 나옵니다. 휴대전화 길 안내를 차 화면에 띄우는 기능이 있으면 없어도 됩니다.</li>
@@ -1166,51 +316,93 @@ h3{font-size:20px;margin:26px 0 10px}
 <li><b>메모리 시트</b> (보통): 운전석 의자 위치를 저장해 두고 단추 하나로 되돌립니다. 부부가 번갈아 운전할 때 편합니다.</li>
 <li><b>HUD</b> (취향): 속도와 길 안내를 운전석 앞 유리에 띄웁니다. 눈을 계기판으로 내리지 않아도 됩니다.</li>
 <li><b>선루프</b> (취향): 지붕에 여는 유리창이 있습니다. 개방감은 좋지만 여름에 덥고, 오래되면 물이 새거나 소리가 날 수 있습니다.</li>
-<li>안전 옵션(긴급 제동, 후측방 경보, 차선 유지)은 나중에 따로 달기 어렵습니다. 편의 옵션보다 먼저 봅니다. 위 표시는 매물 화면의 주요 옵션만 읽은 것이라, 판매자가 표시하지 않은 옵션은 빠졌을 수 있습니다.</li>
+<li>안전 옵션(긴급 제동, 후측방 경보, 차선 이탈 경보)은 나중에 따로 달기 어렵습니다. 편의 옵션보다 먼저 봅니다. 위 표시는 매물 화면의 주요 옵션만 읽은 것이라, 판매자가 표시하지 않은 옵션은 빠졌을 수 있습니다.</li>
 </ul></details>
 <details><summary>주의 표시가 뜻하는 것</summary><ul>
 <li><b>저당 있음</b>: 이 차를 담보로 돈을 빌렸다는 기록이 남아 있다는 뜻입니다. 판 사람이 빚을 다 갚고 저당을 풀지 않으면, 차를 산 뒤에도 빚 때문에 차가 압류될 수 있습니다. 판매자가 저당을 풀었는지 자동차등록원부로 확인한 뒤 잔금을 냅니다.</li>
 <li><b>주인 3번째 이상</b>: 주인이 자주 바뀐 차는 관리 기록이 끊겼을 수 있고, 문제가 있어서 판 차일 수도 있습니다. 왜 자주 팔렸는지 물어봅니다.</li>
 <li><b>상대 차 피해 큼</b>: 이 차가 남의 차에 준 피해입니다. 금액이 크면 이 차도 세게 부딪혔을 수 있어 앞뒤 뼈대 수리를 확인합니다.</li>
 <li><b>옵션 적음</b>: 기본형 트림이라 안전·편의 장치(후측방 경보, 통풍 시트 등)가 적습니다. 나중에 팔 때 값도 조금 낮습니다.</li>
-<li><b>노랑(사고 기록 있음)</b>: 보험으로 처리한 충돌 기록이 있습니다(내 차 수리 400만 원 이하). 어디를 고쳤는지 성능점검기록부와 정비소 점검으로 확인합니다.</li>
+</ul></details>
+<details><summary>계산 방법</summary><ul>
+<li>5년 동안 드는 돈 = 차값 + 5년 기름값 + 5년 자동차세. 1,800만 원짜리 2.7 가솔린 차(5년 약 3,385만 원)와 비교했습니다.</li>
+<li>2.7 가솔린은 짧은 시내 주행에서 1L에 6km, 하이브리드는 그랜저·K7 14km(K8 15km), 쏘나타·K5 16km로 잡았습니다. 전기차 충전비는 1km에 약 70원입니다.</li>
+<li>고속도로에서는 가솔린 11km, 하이브리드 16~18km로 잡았습니다.</li>
+<li>자동차세(교육세 포함): 2.7 가솔린 70만, 2.4 하이브리드 61만, 2.0 하이브리드 52만, 전기차 13만 원. 오래된 차는 세금이 조금씩 줄어듭니다.</li>
+<li>나중에 팔 때 값, 보험료, 배터리 수리비는 넣지 않았습니다. 2018년 이전 하이브리드와 전기차는 배터리 보증이 남았는지 꼭 확인합니다.</li>
 </ul></details>
 
 <details><summary>순위 매기는 방법</summary><ul>
-<li>5년 동안 덜 드는 돈(2.7 가솔린 1,800만 원짜리와 비교, 1년 8,000km)에서 시작합니다. 덜 드는 돈 = 3,040만 원 - 차값. 세 차의 전기 요금 차이는 작아서 같게 봤습니다.</li>
-<li>옵션 1개마다 +40만 원, 주행 1만km마다 -10만 원, 주인 바뀐 횟수마다 -60만 원, 저당 -60만 원, 상대 차 피해 300만 원 이상 -80만 원.</li>
-<li>배터리 보증 거리의 70%를 넘긴 주행은 1만km마다 30만 원 더 깎고, 보증이 끝난 차는 -200만 원, 2년 안에 끝나는 차는 -100만 원.</li>
-<li>성능점검 수리 부위: 볼트 판넬 -30만 원 안팎, 용접 판넬 -150만 원, 뼈대 -450만 원. 보험 수리비는 100만 원당 -30만 원(최대 -150만 원).</li>
+<li>1,800만 원짜리 2.7 가솔린 차보다 5년 동안 덜 드는 돈(3,040만 원에서 차값을 뺀 값)에서 시작합니다.</li>
+<li>옵션 1개마다 40만 원을 더하고, 주행 1만km마다 40만 원을 뺍니다. 보증 거리의 70%를 넘긴 주행은 1만km마다 30만 원을 더 뺍니다.</li>
+<li>보증이 끝난 차는 200만 원, 2년 안에 끝나는 차는 100만 원을 뺍니다.</li>
+<li>바깥 판넬 수리는 최대 100만 원, 용접 판넬 수리는 150만 원부터 뺍니다. 보험 수리비는 100만 원마다 30만 원을 뺍니다.</li>
+<li>주인이 바뀔 때마다 60만 원, 저당이 있으면 60만 원, 상대 차 피해가 300만 원 이상이면 80만 원을 뺍니다.</li>
 </ul></details>
-<details><summary>제외한 차</summary><ul>
-<li>아이오닉6 스탠다드(E-Value+ 등) 103대: 151마력이라 고속도로 추월 힘이 모자라 모두 뺌.</li>
-<li>아이오닉6: 엔카는 2026년 12월 24일에 다시 읽음. KB차차차는 12월 17일에 250대를 읽었고, 2026년 12월 24일에 목록으로 가격·판매 여부만 다시 확인함.</li>
-<li>K카: K카 직영 매물 353대(전기차 전체)에서 2,700만 원 미만은 대여 이력이 있는 폴스타2 1대와 아이오닉6 스탠다드 3대뿐이라 뺌.</li>
-<li>엔카(아이오닉6·모델3·폴스타2): 2,700만 원 미만 일반 판매 중 중복 표시를 뺀 319대를 읽음. 렌터카·영업용 139대, 전손·침수 11대, 큰 사고 47대, 보험 이력 조회 불가 4대를 뺌.</li>
-<li>모델3·폴스타2는 2,700만 원 미만 매물 대부분이 렌터카 출신이거나 수리비가 큰 사고 차였습니다. 테슬라는 부품값이 비싸 작은 사고도 수리비가 큽니다.</li>
+<details><summary>뺀 차와 확인하지 못한 것</summary><ul>
+<li>엔카(2026년 12월 29일): 2,700만 원 미만 621대 가운데 렌트 472대, 전손·침수·도난 18대, 큰 사고 60대, 이력 비공개 11대를 뺐습니다.</li>
+<li>KB차차차: 아이오닉6는 이력을 확인해 통과한 차가 없었습니다. 다른 전기차는 매물이 많아 8대만 확인했고, 7대는 렌터카 이력이 있었으며 1대는 엔카에도 있는 차였습니다. 나머지는 확인하지 못했습니다.</li>
+<li>K카: 검색 첫 화면에 나온 2,700만 원 미만 직영 아이오닉5 2대는 대여 이력이 있어 뺐습니다.</li>
+<li>옵션은 판매자가 등록한 목록입니다. 실제 차에서 다시 확인합니다.</li>
 </ul></details>
 <details><summary>사기 전에 확인할 것</summary><ul>
-<li>배터리 상태(SOH) 점검 결과를 받습니다. 모델3는 보증이 끝난 차가 많아 특히 중요합니다.</li>
-<li>리콜 조치(아이오닉6 ICCU 등)를 받았는지 자동차리콜센터(car.go.kr)에서 차대번호로 확인합니다.</li>
-<li>성능점검기록부의 교환 부위, 특히 쿼터패널(뒤 휀더) 교환은 사고차입니다.</li>
-<li>수입차는 보험료와 수리비가 국산보다 높습니다. 보험료를 미리 조회합니다.</li>
+<li>배터리 상태(SOH) 점검 결과를 받습니다.</li>
+<li>아이오닉5·아이오닉6·EV6는 ICCU(충전 장치) 리콜을 받았는지 자동차리콜센터(car.go.kr)에서 차대번호로 확인합니다.</li>
+<li>아이오닉6는 앞유리 아래로 빗물이 들어와 에어컨 필터가 젖는 문제가 보도됐습니다. 필터를 빼서 젖음과 냄새를 봅니다.</li>
+<li>쿼터 패널(뒤 휀더)이나 필러를 고친 차는 정비소에서 하부와 뼈대를 점검받습니다.</li>
 </ul></details>
+</div></section>
 </main>
+<div class="bar" id="bar" hidden><p id="bart"></p><button type="button" id="barc">비우기</button><button type="button" class="pri" id="baro">나란히 비교</button></div>
+<dialog id="dlg" aria-labelledby="dlgh"><div class="dh"><h2 id="dlgh">나란히 비교</h2><button type="button" id="dlgx">닫기</button></div><div class="tw" id="dlgb"></div></dialog>
 <script>
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));});
-const srt=document.getElementById('srt'),opf=document.getElementById('opf');
-const cmp={rk:(a,b)=>a.rk-b.rk,p:(a,b)=>a.p-b.p||a.rk-b.rk,on:(a,b)=>b.on-a.on||a.rk-b.rk,km:(a,b)=>a.km-b.km||a.rk-b.rk,y:(a,b)=>b.y-a.y||a.rk-b.rk};
-function render(p,keep){const list=p.querySelector('.list');const cs=[...list.children];const v=c=>({rk:+c.dataset.rk,p:+c.dataset.p,on:+c.dataset.on,km:+c.dataset.km,y:+c.dataset.y});
-cs.sort((a,b)=>cmp[srt.value](v(a),v(b))).forEach(c=>list.appendChild(c));if(!keep)p.dataset.n=10;const n=+p.dataset.n;const want=[...opf.querySelectorAll('input:checked')].map(x=>x.value);let i=0;
-cs.forEach(c=>{const has=c.dataset.ops.split('|');const ok=want.every(w=>has.includes(w));if(ok)i++;c.classList.toggle('hid',!ok||i>n);c.classList.toggle('top',ok&&i===1);c.querySelector('.rk').textContent=ok?i:'';c.querySelector('.rec').style.display=srt.value==='rk'?'none':'';});
-p.querySelector('.cnt').textContent=(want.length?want.join('·')+' 모두 있는 차 ':'모두 ')+i+'대';let e=p.querySelector('.none');if(!e){e=document.createElement('p');e.className='none';list.before(e);}e.style.display=(i||!cs.length)?'none':'';e.textContent='고른 옵션이 모두 있는 차가 없습니다. 옵션을 하나씩 빼 보거나 "옵션 고른 것 모두 풀기"를 누릅니다.';const m=p.querySelector('.more');const left=i-n;m.style.display=left>0?'':'none';m.textContent='10대 더 보기 (남은 '+left+'대)';}
-document.querySelectorAll('.panel').forEach(p=>{render(p);p.querySelector('.more').onclick=()=>{p.dataset.n=+p.dataset.n+10;render(p,1);};});
-const all=()=>document.querySelectorAll('.panel').forEach(p=>render(p));srt.onchange=all;opf.onchange=all;document.getElementById('opclr').onclick=()=>{opf.querySelectorAll('input').forEach(x=>x.checked=false);all();};
-(()=>{const $=id=>document.getElementById(id);const f=n=>Math.round(n).toLocaleString('ko-KR');
-function calc(){const P=Math.max(0,(+$('ln-p').value-+$('ln-d').value))*1e4,r=+$('ln-r').value/1200,n=+$('ln-n').value;
-const m=P?(r?P*r/(1-Math.pow(1+r,-n)):P/n):0;const tot=m*n,it=tot-P;
-$('ln-out').innerHTML=P?'<p>빌리는 돈 <b>'+f(P/1e4)+'만 원</b></p><p class="big">매달 약 '+f(m/1e4*10)/10+'만 원</p><p>'+n+'개월 동안 갚는 돈 '+f(tot/1e4)+'만 원 (이자 <b>'+f(it/1e4)+'만 원</b>)</p>':'<p>빌리는 돈이 없습니다.</p>';}
-['ln-p','ln-d','ln-r','ln-n'].forEach(id=>$(id).addEventListener('input',calc));calc();})();
+const CARS=[{"id":"42877630","m":"아이오닉5","t":"롱레인지 익스클루시브","p":2340,"km":106428,"y":2021,"ym":"2021.07","fy":2022,"c":"흰색","loc":"대전 유성구 복용동","firm":"","sw":false,"n":0,"my":0,"oth":0,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":53572,"bm":55,"bt":160000,"med":2390.0,"mn":29,"hp":217,"est":false,"hold":[],"warn":["후측방 경보가 옵션 목록에 없음"],"s":414,"zero":true,"r":1},{"id":"43101335","m":"아이오닉6","t":"롱레인지 익스클루시브","p":2059,"km":165608,"y":2022,"ym":"2022.11","fy":2023,"c":"흰색","loc":"충남 천안시 동남구","firm":"착한자동차(19호)","sw":false,"n":2,"my":132,"oth":0,"own":1,"g":"weld","ops":["통풍 시트","열선 시트","후측방 경보","선루프","전동 트렁크","내비","차선 이탈 경보"],"bk":34392,"bm":71,"bt":200000,"med":1959.0,"mn":13,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 리어 도어(좌) 판금, 쿼터 패널(좌) 판금"],"s":302,"zero":false,"r":2},{"id":"43318083","m":"아이오닉6","t":"롱레인지 익스클루시브 플러스","p":2540,"km":102000,"y":2022,"ym":"2022.11","fy":2023,"c":"검정","loc":"대전 유성구 복용동로","firm":"","sw":false,"n":1,"my":105,"oth":0,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","선루프","HUD","전동 트렁크","내비","차선 이탈 경보"],"bk":98000,"bm":71,"bt":200000,"med":2670.0,"mn":11,"hp":229,"est":false,"hold":[],"warn":[],"s":290,"zero":false,"r":3},{"id":"43140463","m":"아이오닉5","t":"롱레인지 익스클루시브","p":2350,"km":126944,"y":2022,"ym":"2022.09","fy":2023,"c":"흰색","loc":"부산 기장군 반룡산단3로","firm":"카톡모터스","sw":false,"n":0,"my":0,"oth":234,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":33056,"bm":69,"bt":160000,"med":2199.5,"mn":28,"hp":229,"est":false,"hold":[],"warn":["후측방 경보가 옵션 목록에 없음"],"s":277,"zero":false,"r":4},{"id":"43035758","m":"아이오닉5","t":"롱레인지 AWD 익스클루시브","p":2450,"km":114314,"y":2021,"ym":"2021.08","fy":2022,"c":"흰색","loc":"전남광주 서구","firm":"타요","sw":false,"n":0,"my":0,"oth":0,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":45686,"bm":56,"bt":160000,"med":2520.0,"mn":19,"hp":305,"est":false,"hold":[],"warn":["후측방 경보가 옵션 목록에 없음"],"s":266,"zero":true,"r":5},{"id":"43234895","m":"EV6","t":"롱레인지 에어","p":2500,"km":119810,"y":2022,"ym":"2022.04","fy":2022,"c":"검정","loc":"전남광주 서구 회재유통길","firm":"행복모터스","sw":false,"n":1,"my":30,"oth":0,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","전동 트렁크","내비","차선 이탈 경보"],"bk":40190,"bm":64,"bt":160000,"med":2380.0,"mn":47,"hp":229,"est":false,"hold":[],"warn":[],"s":258,"zero":false,"r":6},{"id":"42594668","m":"아이오닉6","t":"롱레인지 익스클루시브","p":2680,"km":87097,"y":2022,"ym":"2022.09","fy":2023,"c":"흰색","loc":"대전 유성구 복용동로","firm":"서해모터스","sw":false,"n":0,"my":0,"oth":0,"own":1,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","전동 트렁크","내비","차선 이탈 경보"],"bk":112903,"bm":69,"bt":200000,"med":2310.0,"mn":9,"hp":229,"est":false,"hold":[],"warn":["비슷한 차 중간값보다 370만 원 비쌈"],"s":252,"zero":true,"r":7},{"id":"43122577","m":"폴스타2","t":"롱레인지 싱글모터","p":2460,"km":139227,"y":2022,"ym":"2022.08","fy":2023,"c":"흰색","loc":"경기 수원시 권선구","firm":"벧엘자동차","sw":true,"n":0,"my":0,"oth":76,"own":1,"g":"clean","ops":["열선 시트","후측방 경보","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":20773,"bm":44,"bt":160000,"med":2264.5,"mn":16,"hp":231,"est":false,"hold":[],"warn":["배터리 보증 거리가 20,773km만 남음"],"s":221,"zero":false,"r":8},{"id":"43260756","m":"EV6","t":"롱레인지 에어","p":2099,"km":139726,"y":2022,"ym":"2022.03","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"남수원모터스","sw":true,"n":1,"my":339,"oth":552,"own":1,"g":"bolt","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":20274,"bm":63,"bt":160000,"med":2209.5,"mn":36,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 프론트 휀더(우) 교환, 후드 교환, 라디에이터 서포트(볼트체결부품) 교환, 프론트 휀더(좌) 교환","상대 차 피해 552만 원. 앞뒤 뼈대 확인","배터리 보증 거리가 20,274km만 남음","후측방 경보가 옵션 목록에 없음"],"s":187,"zero":false,"r":9},{"id":"43246174","m":"아이오닉6","t":"롱레인지 프레스티지","p":2550,"km":142305,"y":2022,"ym":"2022.09","fy":2023,"c":"검정","loc":"부산 기장군 반룡산단3로","firm":"주식회사 하이엔드모터스","sw":false,"n":1,"my":105,"oth":597,"own":1,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","선루프","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보","디지털 사이드미러"],"bk":57695,"bm":69,"bt":200000,"med":2590.0,"mn":5,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 프론트 도어(우) 교환","상대 차 피해 597만 원. 앞뒤 뼈대 확인"],"s":182,"zero":false,"r":10},{"id":"42978009","m":"아이오닉5","t":"롱레인지 프레스티지","p":2400,"km":135193,"y":2021,"ym":"2021.09","fy":2022,"c":"쥐색","loc":"서울 강서구 양천로","firm":"(주)프리오토","sw":false,"n":0,"my":0,"oth":0,"own":4,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":24807,"bm":57,"bt":160000,"med":2550.0,"mn":30,"hp":217,"est":false,"hold":[],"warn":["차 전체에 랩핑을 씌워 원래 칠 상태를 볼 수 없음","주인이 4번째","배터리 보증 거리가 24,807km만 남음"],"s":170,"zero":true,"r":11},{"id":"43350011","m":"아이오닉5","t":"롱레인지 AWD 익스클루시브","p":2320,"km":147352,"y":2021,"ym":"2021.08","fy":2022,"c":"은회색","loc":"경기 부천시 원미구","firm":"비비드카","sw":false,"n":0,"my":0,"oth":79,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":12648,"bm":56,"bt":160000,"med":2139.0,"mn":7,"hp":305,"est":false,"hold":[],"warn":["배터리 보증 거리가 12,648km만 남음","후측방 경보가 옵션 목록에 없음"],"s":165,"zero":false,"r":12},{"id":"42763313","m":"폴스타2","t":"롱레인지 싱글모터","p":2650,"km":119915,"y":2022,"ym":"2022.08","fy":2022,"c":"흰색","loc":"서울 강서구 양천로","firm":"(주)유씨에스오토","sw":false,"n":0,"my":0,"oth":0,"own":2,"g":"clean","ops":["열선 시트","후측방 경보","360캠","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":40085,"bm":44,"bt":160000,"med":2350.0,"mn":25,"hp":231,"est":false,"hold":[],"warn":["비슷한 차 중간값보다 300만 원 비쌈"],"s":147,"zero":true,"r":13},{"id":"43346557","m":"아이오닉5","t":"롱레인지 AWD 프레스티지","p":2630,"km":138647,"y":2021,"ym":"2021.06","fy":2022,"c":"흰색","loc":"전남광주 서구 회재유통길","firm":"(유)푸른모터스","sw":false,"n":0,"my":0,"oth":0,"own":1,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","선루프","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":21353,"bm":54,"bt":160000,"med":2599.5,"mn":14,"hp":305,"est":false,"hold":[],"warn":["배터리 보증 거리가 21,353km만 남음"],"s":135,"zero":true,"r":14},{"id":"42891365","m":"EV6","t":"롱레인지 어스","p":2640,"km":112317,"y":2022,"ym":"2022.09","fy":2022,"c":"검정","loc":"경기 수원시 권선구","firm":"DK모터스","sw":true,"n":0,"my":0,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":47683,"bm":69,"bt":160000,"med":2755.0,"mn":40,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 후드 판금, 프론트 도어(우) 판금","수리 흔적은 있는데 보험 기록이 없음. 고친 이유를 물어보기"],"s":120,"zero":false,"r":15},{"id":"43339625","m":"아이오닉5","t":"롱레인지 AWD 익스클루시브","p":2650,"km":91300,"y":2022,"ym":"2022.04","fy":2022,"c":"흰색","loc":"인천 서구","firm":"(주)카스갤러리","sw":false,"n":0,"my":0,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","전동 트렁크","내비","차선 이탈 경보"],"bk":68700,"bm":64,"bt":160000,"med":2650.0,"mn":23,"hp":305,"est":false,"hold":[],"warn":["점검표 수리: 프론트 휀더(좌) 교환","수리 흔적은 있는데 보험 기록이 없음. 고친 이유를 물어보기"],"s":115,"zero":false,"r":16},{"id":"42788502","m":"폴스타2","t":"롱레인지 싱글모터","p":2699,"km":115861,"y":2022,"ym":"2022.07","fy":2022,"c":"청색","loc":"경기 수원시 권선구","firm":"(주)모던카","sw":true,"n":0,"my":0,"oth":0,"own":3,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":44139,"bm":43,"bt":160000,"med":2380.0,"mn":28,"hp":231,"est":false,"hold":[],"warn":["비슷한 차 중간값보다 319만 원 비쌈"],"s":106,"zero":true,"r":17},{"id":"43063431","m":"아이오닉5","t":"롱레인지 익스클루시브","p":2668,"km":81306,"y":2022,"ym":"2022.02","fy":2022,"c":"흰색","loc":"대구 동구 반야월로","firm":"(주)씨엔에프","sw":false,"n":1,"my":216,"oth":0,"own":3,"g":"clean","ops":["통풍 시트","열선 시트","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":78694,"bm":62,"bt":160000,"med":2600.0,"mn":27,"hp":217,"est":false,"hold":[],"warn":["후측방 경보가 옵션 목록에 없음"],"s":72,"zero":false,"r":18},{"id":"43081375","m":"아이오닉5","t":"롱레인지 AWD 프레스티지","p":2680,"km":130486,"y":2022,"ym":"2022.07","fy":2022,"c":"흰색","loc":"대구 동구","firm":"","sw":false,"n":2,"my":135,"oth":67,"own":1,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":29514,"bm":67,"bt":160000,"med":2650.0,"mn":13,"hp":305,"est":false,"hold":[],"warn":[],"s":72,"zero":false,"r":19},{"id":"43391331","m":"EV6","t":"롱레인지 어스","p":2590,"km":146014,"y":2021,"ym":"2021.09","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"차차","sw":true,"n":0,"my":0,"oth":62,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":13986,"bm":57,"bt":160000,"med":2535.0,"mn":16,"hp":229,"est":false,"hold":[],"warn":["배터리 보증 거리가 13,986km만 남음"],"s":64,"zero":false,"r":20},{"id":"42972933","m":"아이오닉5","t":"롱레인지 프레스티지","p":2680,"km":110700,"y":2022,"ym":"2022.04","fy":2022,"c":"검정","loc":"경기 수원시 권선구","firm":"차차","sw":true,"n":2,"my":147,"oth":345,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":49300,"bm":64,"bt":160000,"med":2694.5,"mn":48,"hp":217,"est":false,"hold":[],"warn":["상대 차 피해 345만 원. 앞뒤 뼈대 확인"],"s":63,"zero":false,"r":21},{"id":"42437677","m":"아이오닉5","t":"롱레인지 익스클루시브","p":2430,"km":112853,"y":2022,"ym":"2022.04","fy":2022,"c":"녹색","loc":"전남광주 서구 회재유통길","firm":"아이비원","sw":false,"n":1,"my":214,"oth":293,"own":4,"g":"bolt","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":47147,"bm":64,"bt":160000,"med":2360.0,"mn":23,"hp":217,"est":false,"hold":[],"warn":["점검표 수리: 라디에이터 서포트(볼트체결부품) 교환","주인이 4번째","후측방 경보가 옵션 목록에 없음"],"s":52,"zero":false,"r":22},{"id":"43275039","m":"아이오닉5","t":"롱레인지 AWD 익스클루시브","p":2550,"km":108147,"y":2021,"ym":"2021.07","fy":2022,"c":"흰색","loc":"경남 창원시 마산회원구","firm":"현우카","sw":false,"n":1,"my":89,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":51853,"bm":55,"bt":160000,"med":2520.0,"mn":19,"hp":305,"est":false,"hold":[],"warn":["점검표 수리: 리어 도어(좌) 교환","후측방 경보가 옵션 목록에 없음"],"s":51,"zero":false,"r":23},{"id":"42582767","m":"아이오닉5","t":"롱레인지 프레스티지","p":2640,"km":105464,"y":2021,"ym":"2021.07","fy":2022,"c":"은회색","loc":"경기 용인시 기흥구","firm":"(주)이지오토","sw":false,"n":3,"my":252,"oth":61,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":54536,"bm":55,"bt":160000,"med":2730.0,"mn":49,"hp":217,"est":false,"hold":[],"warn":["점검표 수리: 트렁크 리드 교환"],"s":42,"zero":false,"r":24},{"id":"43398898","m":"아이오닉5","t":"롱레인지 익스클루시브","p":1870,"km":169496,"y":2022,"ym":"2022.03","fy":2022,"c":"청색","loc":"경기 수원시 권선구","firm":"코리아모터스","sw":true,"n":2,"my":347,"oth":0,"own":1,"g":"weld","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":63,"bt":160000,"med":1990.0,"mn":15,"hp":217,"est":false,"hold":[],"warn":["점검표 수리: 쿼터 패널(우) 판금","점검 특기사항: 조수석 뒷문 도장 수리","배터리 보증이 끝남","후측방 경보가 옵션 목록에 없음"],"s":35,"zero":false,"r":25},{"id":"43327446","m":"아이오닉5","t":"롱레인지 익스클루시브","p":1899,"km":207005,"y":2022,"ym":"2022.03","fy":2022,"c":"흰색","loc":"대구 동구","firm":"디에스모터스","sw":false,"n":1,"my":46,"oth":0,"own":1,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":63,"bt":160000,"med":1819.5,"mn":6,"hp":217,"est":false,"hold":[],"warn":["배터리 보증이 끝남"],"s":24,"zero":false,"r":26},{"id":"41823374","m":"아이오닉5","t":"롱레인지 AWD 프레스티지","p":2550,"km":135586,"y":2022,"ym":"2022.02","fy":2022,"c":"은색","loc":"경기 안산시 단원구","firm":"카리브 모터스","sw":false,"n":1,"my":72,"oth":223,"own":4,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":24414,"bm":62,"bt":160000,"med":2640.0,"mn":14,"hp":305,"est":false,"hold":[],"warn":["주인이 4번째","배터리 보증 거리가 24,414km만 남음"],"s":5,"zero":false,"r":27},{"id":"43374376","m":"아이오닉6","t":"롱레인지 프레스티지","p":2699,"km":137224,"y":2022,"ym":"2022.10","fy":2023,"c":"쥐색","loc":"전남광주 서구 매월1로","firm":"(주)드림카마켓","sw":false,"n":1,"my":55,"oth":0,"own":2,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":62776,"bm":70,"bt":200000,"med":2590.0,"mn":7,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 프론트 휀더(좌) 판금, 프론트 도어(좌) 교환"],"s":1,"zero":false,"r":28},{"id":"43275532","m":"아이오닉5","t":"롱레인지 익스클루시브","p":1930,"km":193137,"y":2021,"ym":"2021.06","fy":2022,"c":"쥐색","loc":"대구 서구","firm":"베스트모터스","sw":false,"n":1,"my":69,"oth":149,"own":2,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":54,"bt":160000,"med":1899.0,"mn":10,"hp":217,"est":false,"hold":[],"warn":["점검표 수리: 후드 판금","저당 또는 압류 기록 있음. 풀렸는지 확인","배터리 보증이 끝남"],"s":-12,"zero":false,"r":29},{"id":"42680262","m":"아이오닉5","t":"롱레인지 AWD 프레스티지","p":2550,"km":141690,"y":2022,"ym":"2022.02","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"바른자동차","sw":true,"n":0,"my":0,"oth":0,"own":4,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":18310,"bm":62,"bt":160000,"med":2615.0,"mn":14,"hp":305,"est":false,"hold":[],"warn":["점검표 수리: 트렁크 리드 판금","수리 흔적은 있는데 보험 기록이 없음. 고친 이유를 물어보기","주인이 4번째","배터리 보증 거리가 18,310km만 남음"],"s":-41,"zero":false,"r":30},{"id":"43136657","m":"EV6","t":"롱레인지 어스","p":2540,"km":139688,"y":2022,"ym":"2022.06","fy":2022,"c":"검정","loc":"대전 유성구","firm":"(주)세종자동차","sw":false,"n":1,"my":86,"oth":0,"own":4,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":20312,"bm":66,"bt":160000,"med":2565.0,"mn":24,"hp":229,"est":false,"hold":[],"warn":["주인이 4번째","배터리 보증 거리가 20,312km만 남음"],"s":-58,"zero":false,"r":31},{"id":"43034581","m":"EV6","t":"롱레인지 어스","p":2690,"km":99634,"y":2022,"ym":"2022.05","fy":2022,"c":"검정","loc":"서울 강남구 헌릉로745길","firm":"코오롱 인증중고차","sw":false,"n":3,"my":230,"oth":625,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":60366,"bm":65,"bt":160000,"med":2840.0,"mn":53,"hp":229,"est":false,"hold":[],"warn":["점검표 수리: 프론트 휀더(우) 판금","점검 특기사항: 후드와 조수석 쿼터 관련 기록","상대 차 피해 625만 원. 앞뒤 뼈대 확인"],"s":-73,"zero":false,"r":32},{"id":"43082239","m":"EV6","t":"롱레인지 어스","p":2540,"km":136401,"y":2022,"ym":"2022.06","fy":2022,"c":"검정","loc":"서울 강남구 헌릉로745길","firm":"코오롱 인증중고차","sw":false,"n":5,"my":366,"oth":114,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":23599,"bm":66,"bt":160000,"med":2590.0,"mn":28,"hp":229,"est":false,"hold":[],"warn":["점검 특기사항: 양쪽 앞문 판금·도색","배터리 보증 거리가 23,599km만 남음"],"s":-89,"zero":false,"r":33},{"id":"43136523","m":"EV6","t":"롱레인지 어스","p":2590,"km":135982,"y":2022,"ym":"2022.10","fy":2023,"c":"검정","loc":"경기 수원시 권선구","firm":"(주)차담진에스제이","sw":true,"n":4,"my":224,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":24018,"bm":70,"bt":160000,"med":2590.0,"mn":27,"hp":229,"est":false,"hold":[],"warn":["점검 특기사항: 조수석 뒷문 손상","배터리 보증 거리가 24,018km만 남음"],"s":-93,"zero":false,"r":34},{"id":"43369710","m":"아이오닉5","t":"롱레인지 프레스티지","p":2250,"km":196940,"y":2021,"ym":"2021.07","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"두드림자동차_프리미엄","sw":true,"n":0,"my":0,"oth":0,"own":2,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","선루프","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":55,"bt":160000,"med":null,"mn":2,"hp":217,"est":false,"hold":[],"warn":["배터리 보증이 끝남"],"s":-113,"zero":true,"r":35},{"id":"43314573","m":"모델3","t":"롱레인지 AWD","p":2690,"km":156506,"y":2021,"ym":"2021.11","fy":2021,"c":"흰색","loc":"경기 부천시 원미구","firm":"주식회사 카핑","sw":false,"n":2,"my":104,"oth":74,"own":1,"g":"bolt","ops":["열선 시트","후측방 경보","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":35494,"bm":35,"bt":192000,"med":2765.0,"mn":28,"hp":350,"est":true,"hold":[],"warn":["점검 특기사항: 오른쪽 뒷문·뒤 휀더 부분 판금·도장"],"s":-154,"zero":false,"r":36},{"id":"43369660","m":"모델3","t":"스탠다드 레인지 플러스 RWD","p":2390,"km":103958,"y":2019,"ym":"2019.09","fy":2019,"c":"흰색","loc":"경기 용인시 기흥구","firm":"모토모토","sw":false,"n":2,"my":366,"oth":0,"own":5,"g":"weld","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":56042,"bm":9,"bt":160000,"med":2480.0,"mn":18,"hp":280,"est":true,"hold":[],"warn":["점검표 수리: 쿼터 패널(우) 판금","점검 특기사항: 조수석 사이드실 부분 판금","주인이 5번째","배터리 보증이 9개월 뒤 끝남"],"s":-156,"zero":false,"r":37},{"id":"43087727","m":"아이오닉5","t":"롱레인지 익스클루시브","p":1990,"km":199669,"y":2021,"ym":"2021.06","fy":2022,"c":"갈대색","loc":"서울 강서구 양천로53길","firm":"주식회사 피트인","sw":false,"n":2,"my":242,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":54,"bt":160000,"med":1869.5,"mn":8,"hp":217,"est":false,"hold":[],"warn":["점검표 수리: 트렁크 리드 판금","배터리 보증이 끝남","후측방 경보가 옵션 목록에 없음"],"s":-170,"zero":false,"r":38},{"id":"43190613","m":"모델3","t":"롱레인지 AWD","p":2380,"km":180849,"y":2020,"ym":"2020.09","fy":2020,"c":"쥐색","loc":"서울 강서구 양천로53길","firm":"신서울모터스","sw":false,"n":1,"my":209,"oth":0,"own":2,"g":"clean","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":11151,"bm":21,"bt":192000,"med":2519.5,"mn":12,"hp":350,"est":true,"hold":[],"warn":["배터리 보증이 21개월 뒤 끝남","배터리 보증 거리가 11,151km만 남음"],"s":-216,"zero":false,"r":39},{"id":"43076012","m":"EV6","t":"롱레인지 4WD 어스","p":2650,"km":160874,"y":2021,"ym":"2021.10","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"차차","sw":true,"n":0,"my":0,"oth":0,"own":1,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":58,"bt":160000,"med":null,"mn":1,"hp":325,"est":false,"hold":[],"warn":["배터리 보증이 끝남"],"s":-240,"zero":true,"r":40},{"id":"43202226","m":"아이오닉5","t":"롱레인지 프레스티지","p":2230,"km":177835,"y":2021,"ym":"2021.06","fy":2022,"c":"흰색","loc":"대구 달서구 와룡로","firm":"이조은모터스","sw":false,"n":5,"my":381,"oth":123,"own":3,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":54,"bt":160000,"med":2180.0,"mn":7,"hp":217,"est":false,"hold":[],"warn":["배터리 보증이 끝남"],"s":-243,"zero":false,"r":41},{"id":"43346950","m":"모델3","t":"롱레인지 AWD","p":2530,"km":150037,"y":2020,"ym":"2020.08","fy":2020,"c":"검정","loc":"경기 수원시 권선구","firm":"탑라인모터스","sw":true,"n":4,"my":370,"oth":0,"own":5,"g":"bolt","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":41963,"bm":20,"bt":192000,"med":2690.0,"mn":27,"hp":350,"est":true,"hold":[],"warn":["점검 특기사항: 조수석 휀더 조정, 운전석 뒷문·쿼터 부분 판금","주인이 5번째","배터리 보증이 20개월 뒤 끝남"],"s":-408,"zero":false,"r":42},{"id":"43284443","m":"모델3","t":"롱레인지 AWD","p":2050,"km":259205,"y":2021,"ym":"2021.09","fy":2021,"c":"흰색","loc":"경기 수원시 권선구","firm":"카메이트","sw":true,"n":0,"my":0,"oth":0,"own":3,"g":"bolt","ops":["열선 시트","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":33,"bt":192000,"med":null,"mn":0,"hp":350,"est":true,"hold":[],"warn":["점검 특기사항: 오른쪽 앞뒤 문 손상","배터리 보증이 끝남","후측방 경보가 옵션 목록에 없음"],"s":-531,"zero":false,"r":43},{"id":"42671516","m":"모델3","t":"롱레인지 AWD","p":2230,"km":217664,"y":2020,"ym":"2020.09","fy":2020,"c":"흰색","loc":"경기 수원시 권선구","firm":"벧엘자동차","sw":true,"n":2,"my":220,"oth":523,"own":2,"g":"bolt","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":0,"bm":21,"bt":192000,"med":1950.0,"mn":3,"hp":350,"est":true,"hold":[],"warn":["점검 특기사항: 후드 탈부착, 운전석 쿼터 부분 손상","상대 차 피해 523만 원. 앞뒤 뼈대 확인","배터리 보증이 끝남","비슷한 차 중간값보다 280만 원 비쌈"],"s":-537,"zero":false,"r":44},{"id":"42808812","m":"e-트론","t":"55 콰트로","p":2499,"km":269877,"y":2020,"ym":"2020.12","fy":2020,"c":"진주색","loc":"경기 수원시 권선구","firm":"신사 모터스","sw":true,"n":1,"my":290,"oth":401,"own":2,"g":"weld","ops":["통풍 시트","열선 시트","360캠","선루프","HUD","메모리 시트","전동 트렁크","내비"],"bk":0,"bm":24,"bt":160000,"med":null,"mn":0,"hp":360,"est":false,"hold":[],"warn":["점검표 수리: 프론트 휀더(우) 판금, 프론트 도어(우) 판금, 프론트 휀더(좌) 판금, 쿼터 패널(좌) 판금","상대 차 피해 401만 원. 앞뒤 뼈대 확인","배터리 보증이 끝남","후측방 경보가 옵션 목록에 없음"],"s":-1299,"zero":false,"r":45},{"id":"43382927","m":"아이오닉5","t":"롱레인지 익스클루시브","p":2190,"km":151468,"y":2024,"ym":"2024.03","fy":2024,"c":"은회색","loc":"경기 수원시 권선구","firm":"(주)모던카","sw":true,"n":1,"my":0,"oth":0,"own":1,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","전동 트렁크","내비","차선 이탈 경보"],"bk":8532,"bm":87,"bt":160000,"med":null,"mn":1,"hp":229,"est":false,"hold":["보험 수리비가 아직 정해지지 않아 400만 원 기준을 확인하지 못함"],"warn":["점검표 수리: 프론트 휀더(우) 교환, 프론트 도어(우) 교환","점검 특기사항: 조수석 뒷문 부분 판금·도색","배터리 보증 거리가 8,532km만 남음"],"s":246,"zero":false},{"id":"42714295","m":"폴스타2","t":"롱레인지 싱글모터","p":2450,"km":99239,"y":2022,"ym":"2022.04","fy":2022,"c":"은회색","loc":"경기 수원시 권선구","firm":"비전모터스","sw":true,"n":1,"my":391,"oth":0,"own":4,"g":"clean","ops":["열선 시트","후측방 경보","360캠","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":60761,"bm":40,"bt":160000,"med":2675.0,"mn":38,"hp":231,"est":false,"hold":["비슷한 차 중간값보다 225만 원 싼데 이유를 확인하지 못함"],"warn":["주인이 4번째"],"s":186,"zero":false},{"id":"43101396","m":"폴스타2","t":"롱레인지 싱글모터","p":2630,"km":77629,"y":2022,"ym":"2022.08","fy":2023,"c":"흰색","loc":"경기 수원시 권선구","firm":"(주)유니앤모터스","sw":true,"n":1,"my":68,"oth":54,"own":5,"g":"clean","ops":["열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":82371,"bm":44,"bt":160000,"med":2850.0,"mn":54,"hp":231,"est":false,"hold":["비슷한 차 중간값보다 220만 원 싼데 이유를 확인하지 못함"],"warn":["주인이 5번째"],"s":89,"zero":false},{"id":"43413002","m":"아이오닉5","t":"롱레인지 프레스티지","p":2550,"km":125424,"y":2021,"ym":"2021.09","fy":2022,"c":"흰색","loc":"경기 수원시 권선구","firm":"로또모터스","sw":true,"n":1,"my":90,"oth":0,"own":2,"g":"unknown","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":34576,"bm":57,"bt":160000,"med":2599.0,"mn":39,"hp":217,"est":false,"hold":["성능점검표가 없음"],"warn":[],"s":51,"zero":false},{"id":"42998783","m":"EV6","t":"롱레인지 4WD 에어","p":2450,"km":100990,"y":2022,"ym":"2022.03","fy":2022,"c":"검정","loc":"경기 수원시 권선구","firm":"코리아모터스","sw":true,"n":2,"my":263,"oth":212,"own":4,"g":"bolt","ops":["통풍 시트","열선 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":59010,"bm":63,"bt":160000,"med":2650.0,"mn":6,"hp":325,"est":false,"hold":["비슷한 차 중간값보다 200만 원 싼데 이유를 확인하지 못함"],"warn":["점검표 수리: 트렁크 리드 교환","점검 특기사항: 뒤 패널 조정 작업, 보닛 조정","주인이 4번째","후측방 경보가 옵션 목록에 없음"],"s":37,"zero":false},{"id":"43373126","m":"EV6","t":"롱레인지 GT Line","p":2699,"km":129879,"y":2021,"ym":"2021.11","fy":2022,"c":"주황색","loc":"경기 수원시 권선구","firm":"두드림자동차_프리미엄","sw":true,"n":1,"my":139,"oth":34,"own":3,"g":"clean","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":30121,"bm":59,"bt":160000,"med":2905.0,"mn":4,"hp":229,"est":false,"hold":["비슷한 차 중간값보다 206만 원 싼데 이유를 확인하지 못함"],"warn":[],"s":-64,"zero":false},{"id":"42843043","m":"모델3","t":"롱레인지 AWD","p":2550,"km":120587,"y":2020,"ym":"2020.03","fy":2020,"c":"흰색","loc":"경기 수원시 권선구","firm":"비전모터스","sw":true,"n":2,"my":316,"oth":0,"own":2,"g":"bolt","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":71413,"bm":15,"bt":192000,"med":2900.0,"mn":35,"hp":350,"est":true,"hold":["비슷한 차 중간값보다 350만 원 싼데 이유를 확인하지 못함"],"warn":["점검 특기사항: 운전석 뒤 휀더 손상, 조수석 뒤 휀더 도장","배터리 보증이 15개월 뒤 끝남"],"s":-67,"zero":false},{"id":"43027419","m":"아이오닉6","t":"롱레인지 AWD 프레스티지","p":2650,"km":123301,"y":2023,"ym":"2023.06","fy":2023,"c":"검정","loc":"인천 서구 봉수대로","firm":"(주)타워모터스","sw":false,"n":2,"my":398,"oth":0,"own":3,"g":"bolt","ops":["통풍 시트","열선 시트","후측방 경보","360캠","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":76699,"bm":78,"bt":200000,"med":2970.0,"mn":5,"hp":325,"est":false,"hold":["비슷한 차 중간값보다 320만 원 싼데 이유를 확인하지 못함"],"warn":["점검표 수리: 프론트 휀더(좌) 교환, 프론트 도어(좌) 교환"],"s":-73,"zero":false},{"id":"43364989","m":"아이오닉5","t":"롱레인지 프레스티지","p":2200,"km":131612,"y":2021,"ym":"2021.10","fy":2022,"c":"검정","loc":"경기 용인시 처인구","firm":"용인중고차매매상사","sw":false,"n":2,"my":246,"oth":0,"own":4,"g":"frame","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":28388,"bm":58,"bt":160000,"med":2570.0,"mn":35,"hp":217,"est":false,"hold":["성능점검에서 사고차로 판정","중간값보다 370만 원 싼 것은 사고 이력 때문으로 보임"],"warn":["점검표 수리: 트렁크 리드 교환, 리어 패널 교환","주인이 4번째"],"s":-159,"zero":false},{"id":"43337510","m":"모델3","t":"롱레인지 AWD","p":2290,"km":173186,"y":2019,"ym":"2019.11","fy":2020,"c":"빨간색","loc":"서울 강서구","firm":"(주)라인오토","sw":false,"n":1,"my":231,"oth":0,"own":3,"g":"weld","ops":["열선 시트","후측방 경보","선루프","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":18814,"bm":11,"bt":192000,"med":2490.0,"mn":9,"hp":350,"est":true,"hold":["비슷한 차 중간값보다 200만 원 싼데 이유를 확인하지 못함"],"warn":["점검표 수리: 쿼터 패널(좌) 판금","배터리 보증이 11개월 뒤 끝남","배터리 보증 거리가 18,814km만 남음"],"s":-248,"zero":false},{"id":"43219950","m":"EV6","t":"롱레인지 어스","p":2340,"km":148798,"y":2023,"ym":"2023.03","fy":2023,"c":"흰색","loc":"경기 수원시 권선구","firm":"(주)디에이치모터스","sw":true,"n":1,"my":79,"oth":0,"own":2,"g":"frame","ops":["통풍 시트","열선 시트","후측방 경보","360캠","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":11202,"bm":75,"bt":160000,"med":2540.0,"mn":9,"hp":229,"est":false,"hold":["성능점검에서 사고차로 판정","중간값보다 200만 원 싼 것은 사고 이력 때문으로 보임"],"warn":["점검표 수리: 쿼터 패널(좌) 교환","점검 특기사항: 트렁크 탈부착 도장, 뒤 패널 부분 판금","배터리 보증 거리가 11,202km만 남음"],"s":-249,"zero":false},{"id":"42782014","m":"모델3","t":"롱레인지 AWD","p":2520,"km":123131,"y":2020,"ym":"2020.08","fy":2020,"c":"흰색","loc":"경기 광명시","firm":"(주)초심모터스","sw":false,"n":2,"my":391,"oth":0,"own":5,"g":"weld","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":68869,"bm":20,"bt":192000,"med":2899.5,"mn":36,"hp":350,"est":true,"hold":["비슷한 차 중간값보다 380만 원 싼데 이유를 확인하지 못함"],"warn":["점검표 수리: 쿼터 패널(우) 판금","주인이 5번째","배터리 보증이 20개월 뒤 끝남"],"s":-370,"zero":false},{"id":"43414098","m":"아이오닉5","t":"롱레인지 프레스티지","p":2290,"km":144272,"y":2022,"ym":"2022.03","fy":2022,"c":"하늘색","loc":"인천 서구","firm":"(주)카스갤러리","sw":false,"n":2,"my":301,"oth":261,"own":7,"g":"frame","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":15728,"bm":63,"bt":160000,"med":2490.0,"mn":24,"hp":217,"est":false,"hold":["성능점검에서 사고차로 판정","중간값보다 200만 원 싼 것은 사고 이력 때문으로 보임"],"warn":["점검표 수리: 후드 판금, 쿼터 패널(좌) 교환","주인이 7번째","배터리 보증 거리가 15,728km만 남음"],"s":-534,"zero":false},{"id":"43384321","m":"아이오닉5","t":"롱레인지 AWD 프레스티지","p":1999,"km":280420,"y":2022,"ym":"2022.03","fy":2022,"c":"검정","loc":"경기 수원시 권선구","firm":"해피온카","sw":true,"n":0,"my":0,"oth":0,"own":1,"g":"unknown","ops":["통풍 시트","열선 시트","후측방 경보","HUD","메모리 시트","전동 트렁크","내비","차선 이탈 경보"],"bk":0,"bm":63,"bt":160000,"med":null,"mn":0,"hp":305,"est":false,"hold":["성능점검표가 없음"],"warn":["배터리 보증이 끝남"],"s":-566,"zero":false},{"id":"43278086","m":"모델3","t":"스탠다드 레인지 플러스 RWD","p":1799,"km":225918,"y":2020,"ym":"2020.11","fy":2020,"c":"흰색","loc":"경기 수원시 권선구","firm":"해피온카","sw":true,"n":3,"my":357,"oth":0,"own":3,"g":"frame","ops":["열선 시트","후측방 경보","선루프","메모리 시트","내비","차선 이탈 경보"],"bk":0,"bm":23,"bt":160000,"med":null,"mn":0,"hp":280,"est":true,"hold":["성능점검에서 사고차로 판정"],"warn":["점검표 수리: 리어 도어(좌) 교환, 트렁크 리드 교환, 쿼터 패널(좌) 교환","배터리 보증이 끝남"],"s":-672,"zero":false}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>Math.round(n).toLocaleString('ko-KR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COL={'흰색':'#fff','검정':'#1b1a18','쥐색':'#6d6c6a','은색':'#c4c5c6','은회색':'#a6a7a6','청색':'#3f5f86','녹색':'#5c7258','하늘색':'#a9c4d3','갈대색':'#b9a888','빨간색':'#a8322b','주황색':'#c8692f','진주색':'#f0ece2'};
+const G={clean:'수리 없음',bolt:'바깥 판넬 수리',weld:'용접 판넬 수리',frame:'사고차',unknown:'점검표 없음'};
+const by=Object.fromEntries(CARS.map(c=>[c.id,c]));
+const diff=c=>c.med==null?null:c.p-c.med;
+const url=c=>'https://fem.encar.com/cars/detail/'+c.id;
+const hpT=c=>(c.est?'약 ':'')+c.hp;
+const dT=c=>{const d=diff(c);return d==null?'<span class="q">견줄 차 적음</span>':d===0?'<span class="q">같음</span>':`<span class="${d<0?'lo':d>=200?'hi':'q'}">${f(Math.abs(d))}만 ${d<0?'쌈':'비쌈'}</span>`};
+const bT=c=>c.bk?`${(c.bk/1e4).toFixed(1)}만km<small>${2026+Math.floor((11+c.bm)/12)}년 ${(11+c.bm)%12+1}월까지</small>`:'<span class="hi">끝남</span>';
+const aT=c=>`<span class="st ${c.g}">${G[c.g]}</span><small>${c.n?`보험 ${c.n}건 ${c.my?f(c.my)+'만 원':'금액 미정'}`:c.oth?`상대 차 피해 ${f(c.oth)}만 원`:'보험 사고 없음'}</small>`;
+let sort='r',dir=1,open=null;const pick=new Set();
+const key={r:c=>c.r||1e4-c.s/1e4,m:c=>c.m+c.t,p:c=>c.p,d:c=>diff(c)??1e6,km:c=>c.km,hp:c=>c.hp,bk:c=>c.bk,my:c=>({clean:0,bolt:1e4,weld:2e4,frame:3e4,unknown:4e4})[c.g]+c.my};
+const first={hp:-1,bk:-1};
+function match(){const F=n=>$$(`#flt input[name=${n}]:checked`).map(x=>x.value);const m=F('m'),k=F('k'),o=F('o'),P=+$('#fp').value,K=+$('#fk').value;
+$('#fpo').textContent=P>=2700?'2,700만 원 미만':f(P)+'만 원 이하';$('#fko').textContent=K>=29?'제한 없음':K+'만km 이하';
+return CARS.filter(c=>(!m.length||m.includes(c.m))&&(!k.includes('sw')||c.sw)&&(!k.includes('hp')||c.hp>=229)&&(!k.includes('zero')||c.zero)&&(!k.includes('ok')||!c.hold.length)&&c.p<=P&&(K>=29||c.km<=K*1e4)&&o.every(x=>c.ops.includes(x)))}
+function detail(c){const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+return `<tr class="det" id="d${c.id}"><td colspan="9"><div class="dgrid"><div><h3>확인할 점</h3>${c.hold.length||c.warn.length?`<ul>${li(c.hold.map(x=>'보류 이유: '+x))}${li(c.warn)}</ul>`:'<p>눈에 띄는 약점이 없습니다.</p>'}</div>
+<div><h3>옵션 ${c.ops.length}개</h3><p>${c.ops.join(', ')}</p></div>
+<div><h3>차 정보</h3><p>${c.ym} 등록, ${c.fy}년형, ${esc(c.c)}<br>주인 ${c.own}번째<br>${esc(c.loc)}${c.firm?' '+esc(c.firm):''}${c.med!=null?`<br>비슷한 ${c.mn}대 중간값 ${f(c.med)}만 원`:''}</p><a class="go" href="${url(c)}" target="car">엔카에서 보기</a></div></div></td></tr>`}
+function render(){const a=match().sort((x,y)=>{const p=key[sort](x),q=key[sort](y);return (p<q?-1:p>q?1:0)*dir||key.r(x)-key.r(y)});
+$('#cnt').textContent=a.length===CARS.length?`매물 ${a.length}대`:`조건에 맞는 차 ${a.length}대`;
+$('#tb').hidden=!a.length;$('.none').hidden=!!a.length;
+$('#tb tbody').innerHTML=a.map(c=>`<tr class="row${open===c.id?' open':''}" data-id="${c.id}"><td class="n">${c.r?`<span class="rk">${c.r}</span>`:'<span class="hold">보류</span>'}</td>
+<td class="car"><button type="button" aria-expanded="${open===c.id}">${c.m} ${esc(c.t)}</button><p><span class="dot" style="background:${COL[c.c]||'#ccc'}"></span>${esc(c.c)}, ${c.y}년식, ${c.sw?'<span class="sw">수원</span>':esc(c.loc.split(' ').slice(0,2).join(' '))}</p></td>
+<td class="n"><span class="price">${f(c.p)}</span></td><td class="n">${dT(c)}</td><td class="n">${(c.km/1e4).toFixed(1)}만km</td><td class="n">${hpT(c)}</td><td class="n">${bT(c)}</td><td>${aT(c)}</td>
+<td><input type="checkbox" class="pk" aria-label="${c.m} ${f(c.p)}만 원 비교에 넣기"${pick.has(c.id)?' checked':''}></td></tr>${open===c.id?detail(c):''}`).join('');
+$$('#tb th[data-s]').forEach(t=>t.dataset.s===sort?t.setAttribute('aria-sort',dir>0?'ascending':'descending'):t.removeAttribute('aria-sort'))}
+function bar(){const n=pick.size;$('#bar').hidden=!n;$('#bart').textContent=n<2?'비교할 차를 한 대 더 고르세요':`${n}대를 골랐습니다`+(n===4?' (최대)':'');$('#baro').disabled=n<2;$$('.pk').forEach(x=>x.disabled=n>=4&&!x.checked)}
+$('#tb tbody').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id;
+if(e.target.closest('td:last-child')){const x=r.querySelector('.pk');if(e.target!==x){if(x.disabled)return;x.checked=!x.checked}x.checked?pick.add(id):pick.delete(id);bar();return}
+open=open===id?null:id;render();bar();document.querySelector(`[data-id="${id}"] .car button`).focus({preventScroll:true})});
+$('#tb thead').addEventListener('click',e=>{const t=e.target.closest('th[data-s]');if(!t)return;const s=t.dataset.s;if(s===sort)dir=-dir;else{sort=s;dir=first[s]||1}render();bar()});
+$('#flt').addEventListener('input',()=>{render();bar()});$('#flt').addEventListener('reset',()=>setTimeout(()=>{render();bar()}));$('#flt').addEventListener('submit',e=>e.preventDefault());
+$('#barc').onclick=()=>{pick.clear();render();bar()};
+$('#baro').onclick=()=>{const a=[...pick].map(i=>by[i]);const best=(g,lo)=>{const v=a.map(g),b=lo?Math.min(...v):Math.max(...v);return v.every(x=>x===b)?null:b};
+const R=[['값',c=>f(c.p)+'만 원',c=>c.p,1],['중간값 대비',dT],['연식',c=>`${c.ym} (${c.fy}년형)`],['주행',c=>(c.km/1e4).toFixed(1)+'만km',c=>c.km,1],['마력',hpT,c=>c.hp,0],['배터리 보증 남음',bT,c=>c.bk,0],['성능점검',c=>G[c.g]],['내 차 보험 사고',c=>c.n?`${c.n}건 ${c.my?f(c.my)+'만 원':'금액 미정'}`:'없음',c=>c.n?c.my||1:0,1],['상대 차 피해',c=>c.oth?f(c.oth)+'만 원':'없음'],['주인',c=>c.own+'번째',c=>c.own,1],['옵션',c=>c.ops.join(', ')],['확인할 점',c=>[...c.hold,...c.warn].map(esc).join('<br>')||'없음'],['위치',c=>esc(c.loc)]];
+$('#dlgb').innerHTML=`<table class="cmpt"><thead><tr><th></th>${a.map(c=>`<th><a href="${url(c)}" target="car">${c.m} ${esc(c.t)}</a></th>`).join('')}</tr></thead><tbody>${R.map(([l,t,g,lo])=>{const b=g?best(g,lo):null;return `<tr><th>${l}</th>${a.map(c=>`<td${b!=null&&g(c)===b?' class="best"':''}>${t(c)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;$('#dlg').showModal()};
+$('#dlgx').onclick=()=>$('#dlg').close();$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+render();
+(()=>{const g=id=>document.getElementById(id);
+function calc(){const P=Math.max(0,(+g('ln-p').value-+g('ln-d').value))*1e4,r=+g('ln-r').value/1200,n=+g('ln-n').value;const m=P?(r?P*r/(1-Math.pow(1+r,-n)):P/n):0,tot=m*n;
+g('ln-out').innerHTML=P?`<p>빌리는 돈 <b>${f(P/1e4)}만 원</b></p><p class="big">매달 약 ${(m/1e4).toFixed(1)}만 원</p><p>${n}개월 동안 갚는 돈 ${f(tot/1e4)}만 원 (이자 <b>${f((tot-P)/1e4)}만 원</b>)</p>`:'<p>빌리는 돈이 없습니다.</p>'}
+['ln-p','ln-d','ln-r','ln-n'].forEach(i=>g(i).addEventListener('input',calc));calc()})();
 
 </script>
 </body></html>
