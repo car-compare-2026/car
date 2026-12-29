@@ -71,7 +71,7 @@ tbody .row:first-child td{border-top:0}
 .price{font-weight:750;font-size:19px;letter-spacing:-.01em}
 .lo{color:var(--ok);font-weight:600}.hi{color:var(--no);font-weight:600}.q{color:var(--sub)}
 .row small{display:block;color:var(--sub);font-size:13.5px;font-weight:400;letter-spacing:0}
-.st{font-weight:600}.st.clean{color:var(--ok)}.st.weld,.st.frame{color:var(--no)}.st.unknown,.st.bolt{color:var(--mid)}
+.st{font-weight:600}
 .det td{padding:0 12px 20px 56px;background:#fbf9f5}
 .dgrid{display:grid;grid-template-columns:200px 1.1fr 1fr 1fr;gap:32px;padding-top:6px}
 .dgrid h3{font-size:15px;margin-bottom:4px}
@@ -79,12 +79,13 @@ tbody .row:first-child td{border-top:0}
 .dgrid p{font-size:15px}
 .cmap{display:block;width:100%;max-width:190px;margin:2px 0 8px}
 .cmap path{stroke-width:1.2}.cmap .pn{fill:#fff;stroke:#b9b1a4;stroke-width:.8}.cmap .pb{stroke-width:2;stroke-dasharray:4 2}
-path.px{fill:#f3c4bc;stroke:var(--no)}path.pw{fill:#ffdf94;stroke:var(--mid)}path.pe{fill:#ddd6ca;stroke:var(--sub)}
+path.p3{fill:#f3b9af;stroke:var(--no)}path.p2{fill:#ffdf94;stroke:var(--mid)}path.p1{fill:#cfe6c9;stroke:var(--ok)}
 .cmap text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-text.px{fill:#7d1f16}text.pw{fill:#5f3f00}text.pe{fill:#45413a}.cmap .pl4 text{font-weight:500;fill:var(--sub)}
+text.p3{fill:#7d1f16}text.p2{fill:#5f3f00}text.p1{fill:#1f5529}.cmap .pl4 text{font-weight:500;fill:var(--sub)}
 .dgrid .pkey,.pkey{list-style:none;padding:0;font-size:14px}
 .pkey b{display:inline-block;width:20px;line-height:20px;text-align:center;border-radius:4px;font-size:12px;margin-right:6px}
-b.px{background:#f3c4bc;color:#7d1f16}b.pw{background:#ffdf94;color:#5f3f00}b.pe{background:#ddd6ca;color:#45413a}
+b.p3{background:#f3b9af;color:#7d1f16}b.p2{background:#ffdf94;color:#5f3f00}b.p1{background:#cfe6c9;color:#1f5529}
+.pkey i{font-style:normal;font-weight:650}.t1{color:var(--ok)}.t2{color:var(--mid)}.t3{color:var(--no)}
 .go{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:8px}
 .go:hover{background:var(--tag)}
 .none{padding:36px 0;font-size:17px}
@@ -350,6 +351,8 @@ dialog::backdrop{background:rgba(34,32,28,.45)}
 <details><summary>수리 부위 그림 보는 법</summary><ul>
 <li>차를 위에서 내려다본 그림입니다. 위쪽이 차 앞, 왼쪽이 운전석입니다.</li>
 <li>"교"는 교환, "판"은 판금·용접, "기"는 도장·조정·손상입니다. 굵은 점선은 뼈대 부위입니다.</li>
+<li>색은 위험한 정도입니다. 초록(양호)은 후드·앞 휀더·문·트렁크처럼 볼트로 다는 부품, 노랑(주의)은 라디에이터 서포트와 쿼터 패널 판금·손상, 빨강(위험)은 쿼터 패널 교환, 사이드실, 뼈대 수리입니다.</li>
+<li>초록이라도 여러 곳을 함께 고쳤으면 세게 부딪친 사고일 수 있으니 보험 수리비를 같이 봅니다.</li>
 <li>성능점검표와 점검 특기사항에 적힌 부위만 표시합니다. 보험 기록에는 부위가 나오지 않아, 그림이 없다고 사고가 없었다는 뜻은 아닙니다.</li>
 </ul></details>
 <details><summary>뺀 차와 확인하지 못한 것</summary><ul>
@@ -381,7 +384,7 @@ const url=c=>'https://fem.encar.com/cars/detail/'+c.id;
 const hpT=c=>(c.est?'약 ':'')+c.hp;
 const dT=c=>{const d=diff(c);return d==null?'<span class="q">견줄 차 적음</span>':d===0?'<span class="q">같음</span>':`<span class="${d<0?'lo':d>=200?'hi':'q'}">${f(Math.abs(d))}만 ${d<0?'쌈':'비쌈'}</span>`};
 const bT=c=>c.bk?`${(c.bk/1e4).toFixed(1)}만km<small>${2026+Math.floor((11+c.bm)/12)}년 ${(11+c.bm)%12+1}월까지</small>`:'<span class="hi">끝남</span>';
-const aT=c=>`<span class="st ${c.g}">${G[c.g]}</span><small>${c.n?`보험 ${c.n}건 ${c.my?f(c.my)+'만 원':'금액 미정'}`:c.oth?`상대 차 피해 ${f(c.oth)}만 원`:'보험 사고 없음'}</small>`;
+const aT=c=>`<span class="st t${worst(c)}">${G[c.g]}</span><small>${c.n?`보험 ${c.n}건 ${c.my?f(c.my)+'만 원':'금액 미정'}`:c.oth?`상대 차 피해 ${f(c.oth)}만 원`:'보험 사고 없음'}</small>`;
 let sort='r',dir=1,open=null;const pick=new Set();
 const key={r:c=>c.r||1e4-c.s/1e4,m:c=>c.m+c.t,p:c=>c.p,d:c=>diff(c)??1e6,km:c=>c.km,hp:c=>c.hp,bk:c=>c.bk,my:c=>({clean:0,bolt:1e4,weld:2e4,frame:3e4,unknown:4e4})[c.g]+c.my};
 const first={hp:-1,bk:-1};
@@ -410,18 +413,20 @@ const PF={
 "리어 사이드 멤버":["M68 236H76V264H68Z",72,250],
 "트렁크 플로어":["M78 250H122V268H78Z",100,259]};
 const mir=d=>d.replace(/([MLQHV])([^MLQHVZ]*)/g,(m,c,a)=>c=="V"?m:c+a.trim().split(/\s+/).map((v,i)=>i%2&&c!="H"?v:200-v).join(" "));
-const PK={X:['px','교','교환'],W:['pw','판','판금·용접'],E:['pe','기','도장·조정·손상']};
-const ptN=c=>c.pt.map(([a,k])=>a+' '+PK[k][2]).join(', ');
+const PK={X:['교','교환'],W:['판','판금·용접'],E:['기','도장·조정·손상']};
+const lv=(a,k)=>/멤버|휠하우스|인사이드|플로어|리어 패널|필러|대쉬|사이드실/.test(a)?(k==='E'?2:3):/쿼터|루프/.test(a)?(k==='X'?3:2):/라디에이터/.test(a)?2:1;
+const LV=['','양호','주의','위험'],worst=c=>c.g==='frame'?3:c.g==='unknown'?2:Math.max(1,...c.pt.map(x=>lv(...x)));
+const ptN=c=>c.pt.map(([a,k])=>a+' '+PK[k][1]+'('+LV[lv(a,k)]+')').join(', ');
 function carMap(c){const M=Object.fromEntries(c.pt),T=[];
-const d=(p,x,y,k,b)=>{if(k)T.push(`<text x="${x}" y="${y}" class="${PK[k][0]}">${PK[k][1]}</text>`);return `<path d="${p}" class="${k?PK[k][0]:'pn'}${b?' pb':''}"/>`};
+const d=(n,p,x,y,k,b)=>{const z='p'+(k?lv(n,k):'n');if(k)T.push(`<text x="${x}" y="${y}" class="${z}">${PK[k][0]}</text>`);return `<path d="${p}" class="${z}${b?' pb':''}"/>`};
 let o='<path class="pn" d="M66 95H134L126 121H74Z M74 205H126L134 228H66Z" opacity=".5"/>';
-for(const a in PS)o+=d(...PS[a],M[a],M[a]&&a==='리어 패널');
-for(const a in PL)o+=d(...PL[a],M[a+'(좌)'])+d(mir(PL[a][0]),200-PL[a][1],PL[a][2],M[a+'(우)']);
-for(const a in PF){if(M[a])o+=d(...PF[a],M[a],1);if(M[a+'(좌)'])o+=d(...PF[a],M[a+'(좌)'],1);if(M[a+'(우)'])o+=d(mir(PF[a][0]),200-PF[a][1],PF[a][2],M[a+'(우)'],1)}
+for(const a in PS)o+=d(a,...PS[a],M[a],M[a]&&a==='리어 패널');
+for(const a in PL)o+=d(a,...PL[a],M[a+'(좌)'])+d(a,mir(PL[a][0]),200-PL[a][1],PL[a][2],M[a+'(우)']);
+for(const a in PF){if(M[a])o+=d(a,...PF[a],M[a],1);if(M[a+'(좌)'])o+=d(a,...PF[a],M[a+'(좌)'],1);if(M[a+'(우)'])o+=d(a,mir(PF[a][0]),200-PF[a][1],PF[a][2],M[a+'(우)'],1)}
 return `<svg class="cmap" viewBox="0 0 200 312" role="img" aria-label="수리 부위: ${esc(ptN(c))}">${o}${T.join('')}<g class="pl4"><text x="16" y="14">앞</text><text x="16" y="306">뒤</text><text x="14" y="150">왼쪽</text><text x="184" y="150">오른쪽</text></g></svg>`}
 const ptNo=c=>c.g==='unknown'?'점검표가 없어 어디를 고쳤는지 알 수 없습니다.':c.n?'보험 사고는 있지만 점검표에 부위가 적혀 있지 않습니다.':'점검표에 적힌 수리 부위가 없습니다.';
 function ptBox(c){if(!c.pt.length)return `<p>${ptNo(c)}</p>`;
-return carMap(c)+`<ul class="pkey">${c.pt.map(([a,k])=>`<li><b class="${PK[k][0]}">${PK[k][1]}</b>${esc(a)} ${PK[k][2]}</li>`).join('')}</ul>`}
+return carMap(c)+`<ul class="pkey">${c.pt.map(([a,k])=>`<li><b class="p${lv(a,k)}">${PK[k][0]}</b>${esc(a)} ${PK[k][1]} <i class="t${lv(a,k)}">${LV[lv(a,k)]}</i></li>`).join('')}</ul>`}
 function detail(c){const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 return `<tr class="det" id="d${c.id}"><td colspan="9"><div class="dgrid"><div class="pt"><h3>수리 부위</h3>${ptBox(c)}</div><div><h3>확인할 점</h3>${c.hold.length||c.warn.length?`<ul>${li(c.hold.map(x=>'보류 이유: '+x))}${li(c.warn)}</ul>`:'<p>눈에 띄는 약점이 없습니다.</p>'}</div>
 <div><h3>옵션 ${c.ops.length}개</h3><p>${c.ops.join(', ')}</p></div>
